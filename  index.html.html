@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGLISH JOURNEY | From Zero to STEP</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0d1f45;--s:#4cc3f5;--g:#e7c15a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:linear-gradient(#e6f5fe,#fff 50%) fixed;color:var(--n);line-height:1.7;padding-bottom:90px}
+.en{font-family:'Segoe UI',system-ui,sans-serif;unicode-bidi:isolate}
+header{background:var(--n);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:5}
+header b{margin-inline-end:auto;color:var(--g)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:2px solid var(--s);border-radius:12px;padding:7px 14px;transition:transform .15s,background .2s}
+button:active{transform:scale(.95)}button:disabled{cursor:default;opacity:.7}
+button.gold{background:var(--g);border-color:var(--g);font-weight:700}
+button.on{background:var(--n);color:#fff;border-color:var(--n)}
+header button{color:var(--n);padding:2px 10px}
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:2px solid var(--s);display:flex;justify-content:center;z-index:6}
+nav button{flex:1;max-width:110px;border:0;border-radius:0;font-size:.75rem;padding:5px 0}nav span{display:block;font-size:1.35rem}
+main{max-width:920px;margin:auto;padding:12px}
+.panel{background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 22px #0d1f4518;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.hero>div{flex:1 1 300px}.hero svg{flex:1 1 200px;max-height:200px}
+h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.2}.tag{color:#a07c1f;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tile,.card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px;gap:2px}.tile span:first-child{font-size:2rem}.tile.locked{opacity:.5}
+.card{border:2px solid #d7eefb;border-radius:16px;cursor:pointer}.card.seen{border-color:var(--g);background:#fffcf2}.card.wide{align-items:stretch;text-align:start;margin:8px 0;cursor:default}
+.big{font-size:2.3rem;line-height:1.3}.letter{font-size:2rem;font-weight:800;direction:ltr}
+.spk{background:#e6f5fe}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}.stats div{background:var(--n);color:#fff;border-radius:14px;padding:8px}.stats b{display:block;color:var(--g);font-size:1.4rem}
+.track{height:9px;background:#e3edf5;border-radius:9px;overflow:hidden;margin:6px 0}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--s),var(--g))}
+.badge{display:inline-block;border:1px solid var(--g);background:#fff8e2;border-radius:20px;padding:1px 10px;margin:3px;font-size:.85rem}.badge.off{opacity:.35;filter:grayscale(1)}
+.rule{background:#fff8e2;border-inline-start:5px solid var(--g);border-radius:10px;padding:10px}
+.exline{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #e3edf5;padding:7px 0}
+.q h3{margin:8px 0}.ans{display:grid;gap:8px}.opt.ok{background:#c9f2d6;border-color:#23a455}.opt.no{background:#ffdcd8;border-color:#d0473a}
+.fb{border-radius:14px;padding:10px;margin-top:10px}.fb:empty{display:none}.fb.good{background:#dcf7e4;animation:pop .4s}.fb.bad{background:#fff0ee}
+@keyframes pop{50%{transform:scale(1.03)}}
+.built{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;border:2px dashed var(--s);border-radius:12px;padding:6px}
+input,textarea,select{width:100%;border:2px solid var(--s);border-radius:12px;padding:8px;background:#fff;margin:6px 0}form.row input{flex:1 1 180px;width:auto}
+.passage{background:#f4fafe;border-radius:12px;padding:12px;margin:8px 0;text-align:left;font-size:1.05rem}
+.flash{width:100%;min-height:150px;font-size:2rem;border-color:var(--g)}
+.wheelwrap{text-align:center;margin:8px 0}.wheel{width:240px;height:240px;margin:auto;border-radius:50%;position:relative;transition:transform 2s cubic-bezier(.2,.8,.2,1);background:conic-gradient(#bfe8fb 0 60deg,#fbe9b6 0 120deg,#bfe8fb 0 180deg,#fbe9b6 0 240deg,#bfe8fb 0 300deg,#fbe9b6 0)}
+.wheel span{position:absolute;left:50%;top:50%;width:80px;margin:-13px -40px;font-weight:700;direction:rtl}
+.clock{font-size:1.4rem}.dot{width:36px;padding:2px}.dot.cur{border-color:var(--g);border-width:4px}
+canvas{width:100%;border-radius:12px;margin:8px 0}
+.muted{opacity:.7}
+#guide{display:flex;gap:8px;align-items:center;max-width:920px;margin:10px auto 0;padding:0 12px}#guide span{font-size:2.2rem}#gtext{background:var(--n);color:#fff;border-radius:16px;padding:6px 14px}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;border:2px solid var(--g);border-radius:30px;padding:6px 18px;opacity:0;pointer-events:none;transition:.3s;z-index:20;width:max-content;max-width:92vw}#toast.show{opacity:1}
+.conf{position:fixed;top:-12px;width:9px;height:13px;z-index:15;animation:fall 2.6s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(108vh) rotate(700deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><b class="en">ENGLISH JOURNEY</b><span dir="ltr">⚡<span id="xp">0</span> XP</span><button id="mute" aria-label="المؤثرات"></button><button id="lang" aria-label="لغة الواجهة"></button></header>
+<div id="guide"><span>🦉</span><div id="gtext">أنا نور، مرشدك. هيا نبدأ!</div></div>
+<main id="app"></main>
+<nav></nav>
+<div id="toast" role="status"></div>
+<script>
+/* المحتوى: لإضافة درس جديد أضيفي L(المرحلة, المعرّف, ...) بنفس الصيغة.
+   words: "en|ar|emoji"   ex: "English|عربي"   q: "سؤال|الصحيح|خطأ|خطأ|السبب"
+   tf: "جملة|T" أو "جملة خاطئة|F|التصحيح|السبب"   fill: "جملة ___|الإجابة|السبب" */
+const LESSONS=[];
+function L(stage,id,en,ar,goal,rule,words,ex,q,tf,fill){
+  const s=a=>a.map(x=>x.split('|'));
+  LESSONS.push({stage,id,en,ar,goal,rule,words:s(words),ex:s(ex),q:s(q),tf:s(tf),fill:s(fill)});
+}
+/* letter|name|sound|word|ar|emoji */
+const ABC=`A|ay|/æ/|apple|تفاحة|🍎;B|bee|/b/|ball|كرة|⚽;C|see|/k/|cat|قطة|🐱;D|dee|/d/|dog|كلب|🐶;E|ee|/e/|egg|بيضة|🥚;F|ef|/f/|fish|سمكة|🐟;G|jee|/g/|goat|ماعز|🐐;H|aitch|/h/|hat|قبعة|🎩;I|eye|/ɪ/|igloo|بيت ثلجي|🛖;J|jay|/dʒ/|juice|عصير|🧃;K|kay|/k/|key|مفتاح|🔑;L|el|/l/|lion|أسد|🦁;M|em|/m/|moon|قمر|🌙;N|en|/n/|nose|أنف|👃;O|oh|/ɒ/|orange|برتقالة|🍊;P|pee|/p/|pen|قلم|🖊️;Q|cue|/kw/|queen|ملكة|👸;R|ar|/r/|rabbit|أرنب|🐰;S|ess|/s/|sun|شمس|☀️;T|tee|/t/|tree|شجرة|🌳;U|you|/ʌ/|umbrella|مظلة|☂️;V|vee|/v/|van|شاحنة صغيرة|🚐;W|double you|/w/|water|ماء|💧;X|ex|/ks/|box|صندوق|📦;Y|why|/j/|yellow|أصفر|🟡;Z|zed / zee|/z/|zebra|حمار وحشي|🦓`.split(';').map(x=>x.split('|'));
+const abcWords=(a,b)=>ABC.slice(a,b).map(x=>`${x[3]}|${x[4]}|${x[5]}`);
+
+L(1,'abc1','Letters A–M','الحروف من A إلى M','أن تعرف اسم كل حرف وصوته وكلمة تبدأ به','للحرف اسم (B = bee) وصوت (/b/)، ونقرأ الكلمات بالأصوات. لكل حرف شكل كبير وصغير.',abcWords(0,13),
+['A is for apple.|A لكلمة تفاحة','B is for ball.|B لكلمة كرة','C is for cat.|C لكلمة قطة'],
+['Which letter does "dog" start with?|D|B|P|كلمة dog تبدأ بصوت /d/ وحرفه D.','Which is the small letter of "G"?|g|q|j|الحرف الصغير لـ G هو g.','Which word starts with F?|fish|egg|lion|fish تبدأ بصوت /f/.','Which letter comes after C?|D|E|B|ترتيب الحروف: A B C D.'],
+['B is the first letter of "ball".|T','"cat" starts with the letter K.|F|"cat" starts with the letter C.|صوت /k/ يُكتب هنا بالحرف C.'],
+['A B ___ D|C|الحرف الثالث هو C.','___pple|a|كلمة apple تبدأ بالحرف a.']);
+L(1,'abc2','Letters N–Z','الحروف من N إلى Z','أن تكمل الأبجدية الإنجليزية','الأبجدية 26 حرفًا. انتبه للفرق بين P و B وبين V و F.',abcWords(13,26),
+['S is for sun.|S لكلمة شمس','T is for tree.|T لكلمة شجرة','Z is for zebra.|Z لكلمة حمار وحشي'],
+['Which word starts with P?|pen|ball|van|pen تبدأ بصوت /p/ وليس /b/.','Which is the last letter of the alphabet?|Z|Y|X|Z هو الحرف السادس والعشرون.','Which letter does "water" start with?|W|V|U|water تبدأ بالحرف W.','Which letter comes before T?|S|R|U|الترتيب: R S T U.'],
+['Q is usually followed by U.|T','"van" starts with the letter F.|F|"van" starts with the letter V.|V صوت مجهور تهتز معه الأحبال الصوتية.'],
+['X Y ___|Z|آخر حرف Z.','___un (☀️)|s|كلمة sun تبدأ بالحرف s.']);
+L(1,'phon','Vowels & Phonics','الحركات والأصوات','أن تميز الحروف المتحركة وتدمج الأصوات في كلمات','الحروف المتحركة: a e i o u وبقيتها ساكنة. المقطع ساكن + متحرك + ساكن يُنطق بحركة قصيرة: c-a-t = cat. وإضافة e في الآخر تطيل الحركة: cap ← cape.',
+['cat|قطة|🐱','bed|سرير|🛏️','pig|خنزير|🐖','pot|قدر|🍲','cup|كوب|☕','cake|كعكة|🍰','bike|دراجة|🚲','home|منزل|🏠'],
+['The cat is on the bed.|القطة على السرير','I can see a cup.|أستطيع رؤية كوب','The cake is on the plate.|الكعكة على الطبق'],
+['Which one is a vowel?|e|b|t|الحروف المتحركة هي a e i o u.','b - e - d makes:|bed|bad|bid|الحركة القصيرة لـ e كما في bed.','Which word has a long "a" sound?|cake|cat|cap|حرف e الأخير يطيل صوت a.','"sh" in "ship" sounds like:|ش|س|ك|اجتماع s و h يعطي صوت ش.'],
+['The alphabet has five vowels.|T','"ph" in "phone" sounds like P.|F|"ph" in "phone" sounds like F.|ph تنطق /f/.'],
+['c ___ t (🐱)|a|المتحرك القصير a.','___ip (🚢 صوت ش)|sh|sh = صوت ش.']);
+L(1,'num','Numbers','الأرقام','أن تعد من 1 إلى 100','من 13 إلى 19 تنتهي بـ teen، والعشرات تنتهي بـ ty: thirteen ≠ thirty.',
+['one|واحد|1️⃣','two|اثنان|2️⃣','three|ثلاثة|3️⃣','five|خمسة|5️⃣','ten|عشرة|🔟','thirteen|ثلاثة عشر|🕐','thirty|ثلاثون|📅','one hundred|مئة|💯'],
+['I have two books.|عندي كتابان','She is thirteen years old.|عمرها ثلاث عشرة سنة','There are thirty students.|هناك ثلاثون طالبًا'],
+['What is 2 + 3?|five|four|six|اثنان + ثلاثة = خمسة.','Which number is 30?|thirty|thirteen|three|ty للعشرات و teen من 13 إلى 19.','What comes after nine?|ten|eight|eleven|بعد 9 يأتي 10.','How do we write 21?|twenty-one|twelve-one|two-one|العشرات ثم الآحاد بينهما شرطة.'],
+['"Twelve" is 12.|T','"Fifteen" is 50.|F|"Fifteen" is 15.|teen للأعداد من 13 إلى 19.'],
+['one, two, ___|three|ثالث الأعداد three.','ten + ten = ___|twenty|10 + 10 = 20.']);
+L(1,'color','Colors & Shapes','الألوان والأشكال','أن تصف الشيء بلونه وشكله','الصفة تأتي قبل الاسم: a red ball وليس a ball red.',
+['red|أحمر|🔴','blue|أزرق|🔵','green|أخضر|🟢','yellow|أصفر|🟡','black|أسود|⚫','circle|دائرة|⭕','square|مربع|🟦','triangle|مثلث|🔺','star|نجمة|⭐'],
+['The sky is blue.|السماء زرقاء','It is a red circle.|إنها دائرة حمراء','I like the green square.|أحب المربع الأخضر'],
+['What color is grass?|green|red|black|العشب أخضر.','A shape with three sides is a:|triangle|square|circle|tri تعني ثلاثة.','Choose the correct phrase.|a blue car|a car blue|blue a car|الصفة قبل الاسم.','What color is a banana?|yellow|blue|black|الموز أصفر.'],
+['A square has four sides.|T','We say "a ball red".|F|We say "a red ball".|الصفة قبل الاسم.'],
+['The sky is ___.|blue|لون السماء blue.','A ___ has no corners. (⭕)|circle|الدائرة بلا زوايا.']);
+L(1,'days','Days & Months','الأيام والشهور','أن تسمي الأيام والشهور','أيام الأسبوع والشهور تبدأ بحرف كبير. نقول on مع اليوم و in مع الشهر.',
+['Sunday|الأحد|📅','Monday|الاثنين|📅','Thursday|الخميس|📅','Friday|الجمعة|🕌','Saturday|السبت|🛋️','January|يناير|❄️','September|سبتمبر|🇸🇦','December|ديسمبر|🧥'],
+['School starts on Sunday.|تبدأ المدرسة يوم الأحد','My birthday is in May.|ميلادي في مايو','Friday is a holiday.|الجمعة إجازة'],
+['Which day comes after Sunday?|Monday|Tuesday|Saturday|Sunday ثم Monday.','Which is the first month?|January|March|December|يناير أول الشهور.','We meet ___ Monday.|on|in|at|نستخدم on مع الأيام.','I was born ___ June.|in|on|at|نستخدم in مع الشهور.'],
+['There are twelve months in a year.|T','We write "friday" with a small f.|F|We write "Friday" with a capital F.|أسماء الأيام تبدأ بحرف كبير.'],
+['A week has ___ days.|seven|الأسبوع سبعة أيام.','The month after August is ___.|September|بعد أغسطس سبتمبر.']);
+L(1,'family','My Family','عائلتي','أن تعرّف بأفراد عائلتك','للملكية نقول my ثم الفرد: my mother. ونضيف \'s للملكية: Ali\'s father.',
+['father|أب|👨','mother|أم|👩','brother|أخ|👦','sister|أخت|👧','grandfather|جد|👴','grandmother|جدة|👵','baby|رضيع|👶','family|عائلة|👨‍👩‍👧‍👦'],
+['This is my mother.|هذه أمي','I have one brother.|لدي أخ واحد','My sister is a student.|أختي طالبة'],
+['Your mother\'s mother is your:|grandmother|sister|aunt|أم الأم هي الجدة.','A female child of your parents is your:|sister|brother|uncle|الأخت sister.','Choose the correct one.|my father|father my|me father|my قبل الاسم.','Sara is Ali\'s sister. Ali is Sara\'s:|brother|father|son|إذا كانت أخته فهو أخوها.'],
+['A grandfather is the father of your parent.|T','"Brother" means أخت.|F|"Sister" means أخت.|brother = أخ.'],
+['My father and mother are my ___.|parents|الوالدان parents.','She is my ___. (أمي)|mother|الأم mother.']);
+L(1,'things','Home & School','البيت والمدرسة','أن تسمي الأشياء من حولك','نستخدم a قبل الصوت الساكن و an قبل الصوت المتحرك: a book / an eraser.',
+['book|كتاب|📘','bag|حقيبة|🎒','chair|كرسي|🪑','door|باب|🚪','window|نافذة|🪟','pencil|قلم رصاص|✏️','bed|سرير|🛏️','clock|ساعة حائط|🕒','teacher|معلم|👩‍🏫'],
+['This is a book.|هذا كتاب','The bag is on the chair.|الحقيبة على الكرسي','Please open the door.|افتح الباب من فضلك'],
+['I write with a:|pencil|door|bed|نكتب بالقلم.','This is ___ apple.|an|a|two|an قبل الصوت المتحرك.','You sleep in a:|bed|bag|clock|ننام على السرير.','It tells the time:|clock|chair|window|الساعة تعطي الوقت.'],
+['We say "a book".|T','We say "a orange".|F|We say "an orange".|orange تبدأ بصوت متحرك.'],
+['I put my books in my ___.|bag|الكتب في الحقيبة.','It is ___ umbrella.|an|umbrella تبدأ بمتحرك.']);
+L(1,'greet','Greetings','التحيات والتعارف','أن تحيي وتعرّف بنفسك','للتعارف: My name is … / I am from … / Nice to meet you.',
+['hello|مرحبًا|👋','good morning|صباح الخير|🌅','good night|تصبح على خير|🌙','goodbye|مع السلامة|🚶','please|من فضلك|🙏','thank you|شكرًا|💐','sorry|آسف|😔','welcome|أهلًا|🤝'],
+['Hello, my name is Noura.|مرحبًا اسمي نورة','How are you? I am fine.|كيف حالك؟ أنا بخير','Nice to meet you.|سعيد بلقائك'],
+['"How are you?" — Answer:|I am fine, thank you.|My name is Ali.|I am from Riyadh.|السؤال عن الحال.','"What is your name?" — Answer:|My name is Huda.|I am ten.|Good night.|السؤال عن الاسم.','Before sleeping we say:|Good night|Good morning|Hello|Good night قبل النوم.','When someone helps you, say:|Thank you|Sorry|Goodbye|نشكر من يساعدنا.'],
+['"Good morning" is said in the morning.|T','"Goodbye" is said when you meet someone.|F|"Hello" is said when you meet someone.|goodbye للوداع.'],
+['My ___ is Sami.|name|My name is للتعريف بالاسم.','Nice to ___ you.|meet|عبارة التعارف.']);
+L(1,'pron','Pronouns','الضمائر','أن تستبدل الأسماء بالضمائر','I أنا، you أنت، he هو، she هي، it لغير العاقل، we نحن، they هم.',
+['I|أنا|🙋','you|أنت|🫵','he|هو|👨','she|هي|👩','it|هو لغير العاقل|📦','we|نحن|👭','they|هم|👥'],
+['He is my father.|هو أبي','She is a doctor.|هي طبيبة','They are students.|هم طلاب'],
+['Ahmed → ___|he|she|it|مذكر مفرد = he.','Mona and I → ___|we|they|you|المتكلم مع غيره = we.','The book → ___|it|he|she|غير العاقل = it.','Sara and Lama → ___|they|we|she|جمع غائب = they.'],
+['"She" is used for a girl.|T','We use "he" for a table.|F|We use "it" for a table.|غير العاقل it.'],
+['Maha is kind. ___ is my friend.|She|مؤنث مفرد = She.','Ali and Omar play. ___ are happy.|They|جمع = They.']);
+L(1,'demo','This & That','أسماء الإشارة','أن تشير للقريب والبعيد','this للمفرد القريب، that للمفرد البعيد، these للجمع القريب، those للجمع البعيد.',
+['this|هذا / هذه (قريب)|👇','that|ذلك / تلك|👉','these|هؤلاء (قريب)|👇','those|أولئك|👉','here|هنا|📍','there|هناك|🗺️'],
+['This is my pen.|هذا قلمي','That is a tall tree.|تلك شجرة طويلة','These are my books.|هذه كتبي','Those are birds.|تلك طيور'],
+['___ are my shoes (near).|These|This|That|جمع قريب.','___ is a star (far).|That|These|Those|مفرد بعيد.','___ is my hand.|This|These|Those|مفرد قريب.','___ are clouds (far).|Those|That|This|جمع بعيد.'],
+['"These" is plural.|T','We say "This are pens".|F|We say "These are pens".|مع الجمع these.'],
+['___ is a cat. (near)|This|مفرد قريب.','___ are cars. (far)|Those|جمع بعيد.']);
+L(1,'verbs','Basic Verbs','الأفعال الأساسية','أن تعبر عن أفعالك اليومية','الفعل يأتي بعد الفاعل: I eat. نستخدم can قبل الفعل المجرد للقدرة.',
+['eat|يأكل|🍽️','drink|يشرب|🥤','read|يقرأ|📖','write|يكتب|✍️','run|يجري|🏃','sleep|ينام|😴','go|يذهب|🚶','play|يلعب|⚽','study|يدرس|📚'],
+['I read a book.|أقرأ كتابًا','We drink water.|نشرب الماء','I can write my name.|أستطيع كتابة اسمي'],
+['We ___ water.|drink|read|sleep|الماء يُشرب.','I ___ a story.|read|eat|run|القصة تُقرأ.','I can ___ fast.|run|running|runs|بعد can فعل مجرد.','At night we ___.|sleep|write|go|ننام ليلًا.'],
+['"Write" means يكتب.|T','We say "I can to swim".|F|We say "I can swim".|لا نضع to بعد can.'],
+['I ___ breakfast at seven. (🍽️)|eat|تناول الطعام eat.','They ___ football. (⚽)|play|play = يلعب.']);
+L(1,'sent','Simple Sentences','تكوين الجمل','أن تكوّن جملة صحيحة','ترتيب الجملة: فاعل + فعل + مفعول. تبدأ بحرف كبير وتنتهي بنقطة.',
+['subject|فاعل|🙋','verb|فعل|🏃','object|مفعول به|🎁','sentence|جملة|📝','question|سؤال|❓','answer|إجابة|✅'],
+['I like apples.|أحب التفاح','My father reads the newspaper.|أبي يقرأ الجريدة','The girl drinks milk.|البنت تشرب الحليب'],
+['Which is correct?|I like milk.|Like I milk.|I milk like.|فاعل ثم فعل ثم مفعول.','A sentence starts with a:|capital letter|number|comma|حرف كبير.','The verb in "Ali plays football" is:|plays|Ali|football|plays هو الحدث.','Which ends a question?|?|.|,|علامة الاستفهام.'],
+['"She eats rice." is correct.|T','"Eat we dates." is correct.|F|"We eat dates."|الفاعل أولًا.'],
+['I ___ coffee. (🥤)|drink|الفعل بعد الفاعل.','___ name is Sara. (أنا)|My|my صفة ملكية.']);
+
+L(2,'be','Verb to be','فعل الكينونة','استخدام am / is / are','I + am، و he/she/it + is، و you/we/they + are. النفي بإضافة not، والسؤال بتقديم الفعل.',
+['happy|سعيد|😊','tired|متعب|🥱','hungry|جائع|🍔','busy|مشغول|💼','ready|جاهز|✅','late|متأخر|⏰'],
+['I am ready.|أنا جاهز','She is not tired.|هي ليست متعبة','Are you hungry?|هل أنت جائع؟'],
+['I ___ a student.|am|is|are|مع I نستخدم am.','They ___ at home.|are|is|am|مع they نستخدم are.','___ he your teacher?|Is|Are|Am|مع he نستخدم is.','We ___ not late.|are|is|am|مع we نستخدم are.'],
+['"She is happy" is correct.|T','"You is kind" is correct.|F|"You are kind."|مع you نستخدم are.'],
+['It ___ hot today.|is|مع it نستخدم is.','We ___ friends.|are|مع we نستخدم are.']);
+L(2,'have','Have / Has','الملكية','استخدام have و has','has مع he/she/it، و have مع البقية. النفي: does not have / do not have.',
+['car|سيارة|🚗','phone|هاتف|📱','laptop|حاسب محمول|💻','headache|صداع|🤕','meeting|اجتماع|👥','idea|فكرة|💡'],
+['I have a new phone.|لدي هاتف جديد','He has a car.|لديه سيارة','She does not have a laptop.|ليس لديها حاسب'],
+['She ___ a cat.|has|have|is|مع she نستخدم has.','We ___ a big house.|have|has|are|مع we نستخدم have.','He does not ___ a pen.|have|has|having|بعد does not الفعل مجرد.','___ you have a minute?|Do|Does|Are|مع you نسأل بـ Do.'],
+['"They have two sons" is correct.|T','"It have wings" is correct.|F|"It has wings."|مع it نستخدم has.'],
+['My sister ___ long hair.|has|مفرد غائب.','I ___ an idea.|have|مع I نستخدم have.']);
+L(2,'there','There is / There are','الوجود','وصف ما يوجد في مكان','there is للمفرد وغير المعدود، و there are للجمع.',
+['park|حديقة|🏞️','mosque|مسجد|🕌','library|مكتبة|📚','hospital|مستشفى|🏥','market|سوق|🛒','bridge|جسر|🌉'],
+['There is a mosque near my house.|يوجد مسجد قرب بيتي','There are two parks in our city.|توجد حديقتان في مدينتنا','Is there a library here?|هل توجد مكتبة هنا؟'],
+['There ___ a book on the desk.|is|are|be|مفرد.','There ___ five chairs.|are|is|am|جمع.','There ___ some milk in the fridge.|is|are|be|milk غير معدود.','___ there any shops?|Are|Is|Do|shops جمع.'],
+['"There are many cars" is correct.|T','"There is two windows" is correct.|F|"There are two windows."|الجمع مع are.'],
+['There ___ a clock on the wall.|is|مفرد.','There ___ three students.|are|جمع.']);
+L(2,'ps','Present Simple','المضارع البسيط','التعبير عن العادات والحقائق','للعادات والحقائق. نضيف s/es للفعل مع he/she/it. النفي don\'t/doesn\'t + فعل مجرد.',
+['usually|عادةً|🔁','always|دائمًا|♾️','never|أبدًا|🚫','wake up|يستيقظ|⏰','pray|يصلي|🤲','work|يعمل|👷'],
+['I wake up at five.|أستيقظ الساعة الخامسة','She works in a bank.|تعمل في بنك','The sun rises in the east.|تشرق الشمس من الشرق'],
+['He ___ to school by bus.|goes|go|going|مع he نضيف es.','They ___ in Jeddah.|live|lives|living|مع they لا نضيف s.','She ___ like tea.|doesn\'t|don\'t|isn\'t|نفي المفرد بـ doesn\'t.','___ your father work here?|Does|Do|Is|سؤال المفرد بـ Does.'],
+['"Water boils at 100°C" uses present simple.|T','"He doesn\'t plays" is correct.|F|"He doesn\'t play."|بعد doesn\'t فعل مجرد.'],
+['My mother ___ (cook) every day.|cooks|مفرد غائب + s.','We ___ not eat late.|do|نفي we بـ do not.']);
+L(2,'pc','Present Continuous','المضارع المستمر','وصف ما يحدث الآن','am/is/are + الفعل مع ing، لما يحدث الآن: now, at the moment.',
+['cooking|يطبخ|👩‍🍳','swimming|يسبح|🏊','driving|يقود|🚗','watching|يشاهد|📺','raining|تمطر|🌧️','waiting|ينتظر|⏳'],
+['I am studying now.|أنا أذاكر الآن','It is raining.|إنها تمطر','They are not watching TV.|لا يشاهدون التلفاز'],
+['Look! The baby ___.|is sleeping|sleeps|sleep|Look تدل على الحدث الآن.','We ___ dinner now.|are having|have|has|now مع المستمر.','___ you listening?|Are|Do|Is|السؤال بتقديم are.','She is ___ a letter.|writing|write|writes|بعد is فعل مع ing.'],
+['"run" becomes "running".|T','"I am go now" is correct.|F|"I am going now."|نحتاج ing بعد am.'],
+['He is ___ (swim).|swimming|نضاعف m.','They ___ playing now.|are|مع they نستخدم are.']);
+L(2,'past','Past Simple','الماضي البسيط','الحديث عن أحداث انتهت','للأحداث المنتهية. المنتظم + ed، والشاذ يحفظ (go → went). النفي didn\'t + فعل مجرد.',
+['yesterday|أمس|⬅️','last week|الأسبوع الماضي|🗓️','visited|زار|🧳','went|ذهب|🚶','saw|رأى|👀','bought|اشترى|🛍️'],
+['I visited AlUla last year.|زرت العلا العام الماضي','She bought a new dress.|اشترت فستانًا جديدًا','We did not go out.|لم نخرج'],
+['Yesterday I ___ to the market.|went|go|goes|ماضي go هو went.','He ___ TV last night.|watched|watches|watching|last night ماضٍ.','Did you ___ the film?|see|saw|seen|بعد did فعل مجرد.','They ___ not come.|did|do|were|نفي الماضي did not.'],
+['The past of "buy" is "bought".|T','"She didn\'t went" is correct.|F|"She didn\'t go."|بعد didn\'t فعل مجرد.'],
+['We ___ (play) football yesterday.|played|منتظم + ed.','I ___ (see) him last week.|saw|ماضي see هو saw.']);
+L(2,'fut','Will & Going to','المستقبل','التفريق بين will و going to','will للقرار اللحظي والتوقع والوعد، و be going to للخطة المقررة أو ما تظهر علاماته.',
+['tomorrow|غدًا|➡️','next month|الشهر القادم|🗓️','plan|خطة|📋','promise|وعد|🤝','travel|يسافر|✈️','graduate|يتخرج|🎓'],
+['I will help you.|سأساعدك','We are going to travel next month.|سنسافر الشهر القادم','Look at the clouds! It is going to rain.|انظر للغيوم ستمطر'],
+['The phone is ringing. I ___ answer it.|will|am going|going to|قرار لحظي.','She has a ticket. She ___ fly tonight.|is going to|will to|going|خطة مقررة.','I promise I ___ call you.|will|am|going|الوعد مع will.','They are going to ___ a house.|build|building|built|بعد going to فعل مجرد.'],
+['"will" is followed by the base verb.|T','"He will comes" is correct.|F|"He will come."|بعد will فعل مجرد.'],
+['I am ___ to study medicine.|going|be going to للخطة.','It ___ be sunny tomorrow, I think.|will|توقع.']);
+L(2,'ques','Questions & Negation','السؤال والنفي','تكوين الأسئلة والنفي','What ماذا، Where أين، When متى، Who من، Why لماذا، How كيف. الترتيب: أداة + فعل مساعد + فاعل + فعل.',
+['what|ماذا|❓','where|أين|📍','when|متى|🕒','who|من|🧑','why|لماذا|🤔','how much|بكم|💰'],
+['Where do you live?|أين تسكن؟','Why is she crying?|لماذا تبكي؟','I don\'t know.|لا أعرف'],
+['___ is your school? — Near the park.|Where|When|Who|الجواب مكان.','___ did you arrive? — At nine.|When|Where|Why|الجواب زمن.','___ is that man? — My uncle.|Who|What|How|الجواب شخص.','___ are you late? — Because of traffic.|Why|When|Who|because تجيب why.'],
+['"How much" asks about price.|T','"Where you are?" is correct.|F|"Where are you?"|الفعل المساعد قبل الفاعل.'],
+['___ old are you?|How|How old للعمر.','She is ___ here. (نفي)|not|النفي بـ not.']);
+L(2,'prep','Prepositions','حروف الجر','استخدام in / on / at','المكان: in داخل، on على السطح، under تحت. الزمن: at للساعة، on لليوم، in للشهر والسنة.',
+['in|في / داخل|📥','on|على|🔝','under|تحت|⬇️','between|بين|↔️','behind|خلف|🔙','next to|بجانب|➡️'],
+['The keys are on the table.|المفاتيح على الطاولة','The cat is under the bed.|القطة تحت السرير','The class starts at eight.|تبدأ الحصة الثامنة'],
+['The class is ___ 8 o\'clock.|at|on|in|at للساعة.','I was born ___ 2010.|in|on|at|in للسنة.','The picture is ___ the wall.|on|in|at|على سطح.','The bank is ___ the school and the park.|between|under|on|between بين شيئين.'],
+['We say "on Friday".|T','We say "in 5 o\'clock".|F|We say "at 5 o\'clock".|at للساعة.'],
+['The milk is ___ the fridge.|in|داخل.','See you ___ Sunday.|on|on لليوم.']);
+L(2,'adj','Adjectives & Adverbs','الصفات والظروف','الوصف والمقارنة','الصفة تصف الاسم، والظرف يصف الفعل (غالبًا + ly). المقارنة: taller than / more useful than، والتفضيل: the tallest.',
+['tall|طويل|🦒','fast|سريع|⚡','quiet|هادئ|🤫','careful|حذر|⚠️','quickly|بسرعة|🏃','beautiful|جميل|🌸'],
+['He is a careful driver.|هو سائق حذر','He drives carefully.|يقود بحذر','Riyadh is bigger than Abha.|الرياض أكبر من أبها'],
+['She speaks ___.|quietly|quiet|quietness|يصف الفعل فنحتاج ظرفًا.','Ali is ___ than Omar.|taller|tall|tallest|than للمقارنة.','It is the ___ building here.|tallest|taller|tall|the للتفضيل.','He is a ___ runner.|fast|fastly|more fast|fast صفة وظرف ولا يوجد fastly.'],
+['"good" becomes "better".|T','"more cheaper" is correct.|F|"cheaper"|لا نجمع more و er.'],
+['She sings ___ (beautiful).|beautifully|ظرف + ly.','This bag is ___ (small) than that one.|smaller|مقارنة.']);
+L(2,'conj','Connectors','أدوات الربط','ربط الأفكار','and للإضافة، but للتناقض، or للاختيار، because للسبب، so للنتيجة، although رغم.',
+['and|و|➕','but|لكن|↔️','because|لأن|🧩','so|لذلك|➡️','or|أو|🔀','although|مع أن|🔄'],
+['I was tired, so I slept.|كنت متعبًا لذا نمت','She passed because she studied.|نجحت لأنها ذاكرت','Although it was hot, we walked.|مشينا رغم الحر'],
+['I like tea ___ I don\'t like coffee.|but|so|because|تناقض.','He stayed home ___ he was sick.|because|so|but|سبب.','It rained, ___ we took umbrellas.|so|because|or|نتيجة.','___ he is rich, he is not happy.|Although|Because|So|تناقض مع الرغم.'],
+['"because" introduces a reason.|T','"Although he ran, but he was late." is correct.|F|"Although he ran, he was late."|لا نجمع although و but.'],
+['Tea ___ juice?|or|اختيار.','He studied hard, ___ he passed.|so|نتيجة.']);
+L(2,'plural','Singular & Plural','المفرد والجمع','تحويل المفرد إلى جمع','+s غالبًا، +es بعد s x ch sh، و y بعد ساكن تصبح ies. شواذ: man→men, child→children.',
+['boxes|صناديق|📦','cities|مدن|🏙️','children|أطفال|🧒','men|رجال|👨','women|نساء|👩','teeth|أسنان|🦷'],
+['Two boxes are here.|هنا صندوقان','The children are playing.|الأطفال يلعبون','Saudi Arabia has many cities.|في السعودية مدن كثيرة'],
+['One city, two ___.|cities|citys|cityes|y تصبح ies.','One child, three ___.|children|childs|childrens|جمع شاذ.','One watch, two ___.|watches|watchs|watchies|بعد ch نضيف es.','One foot, two ___.|feet|foots|feets|جمع شاذ.'],
+['The plural of "woman" is "women".|T','The plural of "tooth" is "tooths".|F|The plural is "teeth".|جمع شاذ.'],
+['One man, two ___.|men|شاذ.','One bus, two ___.|buses|بعد s نضيف es.']);
+
+L(4,'perf','Perfect Tenses','الأزمنة التامة','إتقان الأزمنة التامة والمستمرة','present perfect (have+p.p) ماضٍ متصل بالحاضر مع since/for/already/yet. past perfect (had+p.p) الأسبق من حدثين ماضيين. future perfect (will have+p.p) ما سينتهي قبل وقت. past continuous (was/were+ing) حدث مستمر قطعه آخر.',
+['already|بالفعل|✅','yet|بعد|⏳','since|منذ (نقطة)|📍','for|لمدة|⏱️','by the time|بحلول|🏁','just|للتو|✨'],
+['I have lived here since 2015.|أسكن هنا منذ 2015','The train had left before we arrived.|غادر القطار قبل وصولنا','By June, she will have graduated.|بحلول يونيو ستكون تخرجت','I was reading when he called.|كنت أقرأ عندما اتصل'],
+['She has worked here ___ five years.|for|since|from|for مع المدة.','When we arrived, the film ___.|had started|has started|starts|الأسبق من ماضيين had + p.p.','I ___ dinner when the lights went out.|was cooking|cook|have cooked|حدث مستمر قُطع.','By 2030, they ___ the project.|will have finished|finished|have finished|by + مستقبل.'],
+['"I have seen him yesterday" is correct.|F|"I saw him yesterday."|yesterday يتطلب الماضي البسيط.','"since Monday" is correct.|T'],
+['Have you finished ___? (سؤال)|yet|yet في السؤال والنفي.','He has ___ (write) three books.|written|التصريف الثالث.']);
+L(4,'pass','Passive Voice','المبني للمجهول','تحويل الجملة إلى المجهول','be (بزمن الجملة) + التصريف الثالث. يصبح المفعول فاعلًا: They built it → It was built.',
+['built|بُني|🏗️','invented|اختُرع|💡','produced|يُنتج|🏭','discovered|اكتُشف|🔍','announced|أُعلن|📢','delivered|سُلّم|📦'],
+['Dates are grown in Al-Ahsa.|تُزرع التمور في الأحساء','The report was written by Sara.|كُتب التقرير بواسطة سارة','The museum will be opened soon.|سيُفتتح المتحف قريبًا'],
+['English ___ all over the world.|is spoken|speaks|is speaking|مجهول مضارع.','The letter ___ yesterday.|was sent|sent|is sent|مجهول ماضٍ.','The work must ___ today.|be done|done|be do|بعد الناقص be + p.p.','A new road is ___ built.|being|been|be|مجهول مستمر.'],
+['"The window was broke" is correct.|F|"The window was broken."|نحتاج التصريف الثالث.','"The cake has been eaten" is passive.|T'],
+['Arabic is ___ (write) from right to left.|written|p.p. من write.','The thief ___ arrested last night.|was|ماضٍ مجهول.']);
+L(4,'cond','Conditionals','الجمل الشرطية','إتقان أنواع الشرط','صفري: If+مضارع، مضارع (حقيقة). أول: If+مضارع، will. ثانٍ: If+ماضٍ، would (خيالي). ثالث: If+had p.p، would have p.p (ندم على الماضي).',
+['if|إذا|🔀','unless|ما لم|⛔','would|كان سـ|💭','wish|يتمنى|🌠','provided that|بشرط أن|📜','otherwise|وإلا|⚠️'],
+['If you heat ice, it melts.|إذا سخنت الثلج ذاب','If I study, I will pass.|إذا ذاكرت سأنجح','If I were rich, I would build a school.|لو كنت غنيًا لبنيت مدرسة','If she had left early, she would have arrived.|لو خرجت مبكرًا لوصلت'],
+['If it rains, we ___ inside.|will stay|stayed|would stay|النوع الأول.','If I ___ you, I would apologize.|were|am|will be|النوع الثاني للنصيحة.','If he had studied, he ___.|would have passed|would pass|will pass|النوع الثالث.','You will fail ___ you work harder.|unless|if|because|unless = if not.'],
+['The zero conditional states facts.|T','"If I will see him, I will tell him." is correct.|F|"If I see him, I will tell him."|لا نضع will بعد if.'],
+['If water reaches 100°C, it ___ (boil).|boils|حقيقة.','I wish I ___ (have) more time.|had|wish + ماضٍ للتمني الحاضر.']);
+L(4,'rep','Reported Speech','الكلام المنقول','نقل الكلام والأسئلة','نرجع الزمن خطوة: am→was، will→would، ونغير الضمائر والظروف (today→that day). السؤال المنقول ترتيبه خبري.',
+['said|قال|🗣️','told|أخبر|📣','asked|سأل|❓','explained|شرح|🧑‍🏫','that day|ذلك اليوم|📅','the following day|اليوم التالي|➡️'],
+['He said that he was tired.|قال إنه متعب','She told me she would come.|أخبرتني أنها ستأتي','He asked where I lived.|سأل أين أسكن'],
+['"I am busy." → He said he ___ busy.|was|is|will be|نرجع الزمن.','"I will call." → She said she ___ call.|would|will|can|will→would.','He ___ me the news.|told|said|spoke|told يأخذ مفعولًا مباشرًا.','She asked me where ___.|I was going|was I going|am I going|ترتيب خبري.'],
+['"He said me that..." is correct.|F|"He told me that..."|said لا تأخذ مفعولًا مباشرًا.','"tomorrow" may become "the following day".|T'],
+['"I like it." → He said he ___ it.|liked|مضارع→ماضٍ.','She asked ___ I was ready.|if|سؤال نعم/لا ينقل بـ if.']);
+L(4,'modal','Modal Verbs','الأفعال الناقصة','التعبير عن القدرة والإلزام والاحتمال','بعدها فعل مجرد. must إلزام، mustn\'t منع، don\'t have to عدم ضرورة، should نصيحة، might احتمال.',
+['must|يجب|❗','mustn\'t|ممنوع|🚫','should|ينبغي|👍','might|ربما|🌤️','could|استطاع|💪','may|يُسمح|🙋'],
+['You must wear a seat belt.|يجب ربط الحزام','You should see a doctor.|ينبغي أن تزور طبيبًا','It might rain.|ربما تمطر','He must have forgotten.|لا بد أنه نسي'],
+['You ___ smoke here. It is forbidden.|mustn\'t|don\'t have to|needn\'t|منع.','Tomorrow is a holiday; you ___ get up early.|don\'t have to|mustn\'t|must|لا ضرورة.','The lights are off. They ___ be out.|must|can\'t|should|استنتاج مؤكد.','You ___ have told me! (لوم)|should|must|can|should have + p.p.'],
+['"She can sings" is correct.|F|"She can sing."|فعل مجرد.','"might" shows possibility.|T'],
+['You ___ drink more water. (نصيحة)|should|should للنصيحة.','___ I borrow your pen?|May|طلب إذن مهذب.']);
+L(4,'rel','Relative Clauses','جمل الوصل','استخدام who/which/that/whose/where','who للعاقل، which لغير العاقل، whose للملكية، where للمكان. الجملة غير المحددة بين فاصلتين ولا تقبل that.',
+['who|الذي (عاقل)|🧑','which|الذي (غير عاقل)|📦','whose|الذي له|🔑','where|حيث|📍','that|الذي|🔗','whom|الذي (مفعول)|🎯'],
+['The man who called is my uncle.|الرجل الذي اتصل عمي','This is the city where I was born.|هذه المدينة التي ولدت فيها','Riyadh, which is the capital, is growing.|الرياض وهي العاصمة تنمو'],
+['The girl ___ won is my friend.|who|which|where|عاقل.','The phone ___ I bought is slow.|which|who|whose|غير عاقل.','The boy ___ bag is red is Ali.|whose|who|which|ملكية.','To ___ should I send it?|whom|who|which|بعد حرف الجر whom.'],
+['"which" can follow a comma.|T','"My father, that is a pilot, is away." is correct.|F|"My father, who is a pilot, is away."|that لا تأتي بعد الفاصلة.'],
+['That is the school ___ I studied.|where|مكان.','A doctor is a person ___ treats patients.|who|عاقل.']);
+L(4,'ger','Gerunds & Infinitives','المصدر وto','اختيار ing أو to','+ing بعد enjoy, avoid, finish, mind وبعد حروف الجر. to+فعل بعد want, decide, hope, plan.',
+['enjoy|يستمتع|😄','avoid|يتجنب|🚧','decide|يقرر|⚖️','hope|يأمل|🌈','finish|ينهي|🏁','suggest|يقترح|💬'],
+['I enjoy reading.|أستمتع بالقراءة','She decided to study law.|قررت دراسة القانون','He is good at solving problems.|هو بارع في حل المشكلات'],
+['He avoids ___ late.|sleeping|to sleep|sleep|avoid + ing.','We hope ___ you soon.|to see|seeing|see|hope + to.','She left without ___ goodbye.|saying|to say|say|بعد حرف الجر ing.','I look forward to ___ from you.|hearing|hear|heard|to هنا حرف جر.'],
+['"I want to learn" is correct.|T','"I finished to eat." is correct.|F|"I finished eating."|finish + ing.'],
+['___ (swim) is good exercise.|Swimming|المصدر فاعل.','They plan ___ visit Abha.|to|plan to.']);
+L(4,'phr','Phrasal Verbs','الأفعال المركبة','فهم معاني الأفعال المركبة','فعل + حرف يغيّر المعنى، ويُحفظ كوحدة: give up = يستسلم.',
+['give up|يستسلم|🏳️','look after|يعتني|🤱','turn off|يطفئ|🔌','put off|يؤجل|🗓️','find out|يكتشف|🔎','run out of|ينفد منه|🪫','carry on|يواصل|▶️','look up|يبحث عن معنى|📖'],
+['Never give up.|لا تستسلم أبدًا','We ran out of milk.|نفد الحليب','Please turn off the lights.|أطفئ الأنوار'],
+['They ___ the meeting until Monday.|put off|gave up|ran out|أجّل.','She ___ her little brother.|looks after|looks up|turns off|يعتني.','I need to ___ this word.|look up|look after|put off|البحث في القاموس.','Don\'t stop; ___.|carry on|give up|turn off|واصل.'],
+['"find out" means discover.|T','"give up" means continue.|F|"give up" means stop trying.|والاستمرار carry on.'],
+['We have run ___ of time.|out|run out of.','Turn ___ the TV, please.|off|turn off يطفئ.']);
+L(4,'col','Collocations','المتلازمات اللفظية','استخدام الكلمات المتلازمة','كلمات تأتي معًا: make a decision، do homework، take a photo، pay attention.',
+['make a mistake|يخطئ|❌','do homework|يحل الواجب|📝','take a break|يأخذ استراحة|☕','pay attention|ينتبه|👀','heavy rain|مطر غزير|🌧️','catch a cold|يصاب بالزكام|🤧'],
+['Please pay attention.|انتبه من فضلك','I made a mistake.|ارتكبت خطأ','Let us take a break.|لنأخذ استراحة'],
+['___ a decision|make|do|take away|make a decision.','___ your homework|do|make|take|do homework.','___ rain|heavy|strong|big|heavy rain.','___ attention|pay|give away|make|pay attention.'],
+['We say "take a photo".|T','We say "do a noise".|F|We say "make a noise".|make a noise.'],
+['I need to ___ an effort.|make|make an effort.','He ___ a cold last week.|caught|catch a cold.']);
+L(4,'acad','Academic Vocabulary','المفردات الأكاديمية','توسيع مفردات النصوص العلمية','افهم المعنى من السياق: المرادف، الضد، المثال، وأدوات مثل however.',
+['analyze|يحلل|🔬','significant|مهم / كبير|❗','consequently|وبالتالي|➡️','evidence|دليل|🧾','approach|منهج|🧭','decline|ينخفض|📉','enhance|يعزز|📈','crucial|حاسم|🔑'],
+['The results show a significant increase.|تظهر النتائج زيادة كبيرة','Sleep can enhance memory.|النوم قد يعزز الذاكرة','There is no evidence for this claim.|لا دليل على هذا الادعاء'],
+['"significant" is closest to:|important|small|similar|مهم.','Sales declined. They ___.|went down|went up|stayed|decline ينخفض.','"enhance" means:|improve|reduce|delay|يحسّن.','"crucial" is closest to:|essential|optional|rare|ضروري.'],
+['"evidence" is proof.|T','"consequently" means however.|F|"consequently" means as a result.|للنتيجة.'],
+['Scientists ___ the data. (يحللون)|analyze|analyze.','We need a new ___ to the problem. (منهج)|approach|approach.']);
+L(4,'anal','Sentence Analysis & Strategies','تحليل الجمل والاستراتيجيات','فهم الجمل والنصوص الطويلة','حدد الفاعل والفعل الرئيسي أولًا، واعزل الجمل المعترضة. في النصوص: اقرأ السؤال، امسح النص للأرقام والأسماء، وانتبه لأدوات الربط. التوازي: عناصر القائمة بالشكل نفسه.',
+['skim|يقرأ للفكرة العامة|🛩️','scan|يبحث عن معلومة|🔦','main idea|الفكرة الرئيسية|🎯','infer|يستنتج|🕵️','clause|جملة فرعية|🧩','parallel|متوازٍ|🟰'],
+['The book that I borrowed is long.|الكتاب الذي استعرته طويل','She likes reading, writing, and drawing.|تحب القراءة والكتابة والرسم','Neither the boys nor the girl is here.|لا الأولاد ولا البنت هنا'],
+['Main verb: "The students who passed are happy."|are|passed|who|who passed جملة معترضة.','He likes swimming, running, and ___.|cycling|to cycle|cycle|التوازي.','Each of the players ___ a shirt.|has|have|having|each مفرد.','The number of cars ___ rising.|is|are|were being|the number of مفرد.'],
+['Scanning means looking for a specific detail.|T','"A number of students is absent" is correct.|F|"A number of students are absent."|a number of جمع.'],
+['Each of them ___ (be, present) ready.|is|each of مفرد.','Read quickly for the general idea: this is ___.|skimming|skimming للفكرة العامة.']);
+
+/* ---------- المرحلة 3: المهارات ---------- */
+const Q=a=>a.map(x=>x.split('|'));
+const LISTEN=[
+['At the café','Hello. Can I help you?/Yes, a cup of coffee and a sandwich, please./That is fifteen riyals./Here you are.',Q(['Where are they?|At a café|At a school|At a bank|طلب قهوة وشطيرة.','How much is it?|15 riyals|50 riyals|5 riyals|fifteen = 15.'])],
+['Directions','Excuse me, where is the library?/Go straight and turn left. It is next to the park.',Q(['What is the man looking for?|The library|The park|The hospital|سأل where is the library.','Where should he turn?|Left|Right|Back|turn left.'])],
+['At the clinic','What is the problem?/I have had a headache for two days./Take this medicine and drink plenty of water./Thank you, doctor.',Q(['What is wrong?|A headache|A broken arm|A cold|have had a headache.','For how long?|Two days|Two weeks|Two hours|for two days.','What should she drink?|Water|Coffee|Juice|plenty of water.'])],
+['Weekend plan','Are you free on Saturday?/I am going to visit my grandmother in the morning, but I am free in the evening./Great. Let us study together at seven.',Q(['What is the main idea?|Arranging to meet|Buying a gift|Cooking dinner|يتفقان على اللقاء.','When will they study?|At seven|In the morning|On Friday|at seven.'])],
+['Airport announcement','Attention please. Flight two one four to Abha has been delayed by forty minutes because of fog. Passengers should wait at gate six.',Q(['Why is the flight delayed?|Fog|Rain|A strike|because of fog.','Which gate?|Six|Sixteen|Four|gate six.','What is the destination?|Abha|Jeddah|Tabuk|to Abha.'])],
+['A short lecture','Today we will talk about sleep. Many students stay up late before exams. However, research suggests that sleep helps the brain store new information. So a good night of rest may be more useful than extra hours of study.',Q(['What is the main idea?|Sleep supports learning|Exams are too hard|Students should study all night|الفكرة أن النوم يثبت المعلومات.','What can be inferred?|Staying up all night may hurt performance|Sleep wastes time|Research is wrong|النوم أنفع من السهر.'])]
+];
+const READ=[
+['My Day','مبتدئ','My name is Lina. I am twelve years old. I wake up at six o\'clock. I eat bread and drink milk. Then I go to school by bus. My favorite subject is science. In the evening, I help my mother and read a story.',Q(['How does Lina go to school?|By bus|On foot|By car|go to school by bus.','What is her favorite subject?|Science|Math|English|favorite subject is science.','What is the text about?|Lina\'s daily routine|A bus trip|A science test|يصف يومها.'])],
+['The Camel','أساسي','The camel is well suited to desert life. It can go for several days without drinking. Its wide feet stop it from sinking into the sand, and its long eyelashes protect its eyes. For centuries, people in Arabia depended on camels for transport, milk, and wool.',Q(['Why don\'t camels sink into sand?|Their feet are wide|They are light|They walk fast|wide feet.','"depended on" means:|relied on|disliked|sold|اعتمد على.','Which is NOT mentioned?|Meat|Milk|Wool|ذكر النقل والحليب والوبر.','The main idea is that camels:|are adapted to the desert and useful|are dangerous|live in cold places|تكيف وفائدة.'])],
+['Saving Water','متوسط','Saudi Arabia has no permanent rivers and receives little rain. Much of its drinking water therefore comes from desalination, a process that removes salt from seawater. Desalination requires a great deal of energy, so using water wisely remains important. Simple habits, such as fixing leaks and turning off the tap while brushing, can save large amounts every year.',Q(['What is desalination?|Removing salt from seawater|Collecting rain|Digging rivers|عُرّفت في النص.','Why is saving water important?|Producing it uses much energy|Rivers are too full|It rains daily|requires a great deal of energy.','"therefore" shows:|a result|a contrast|an example|أداة نتيجة.','Which habit is suggested?|Fixing leaks|Washing cars daily|Buying bottles|fixing leaks.'])],
+['Digital Learning','متقدم','Online learning has expanded access to education, allowing learners to study at their own pace. Nevertheless, its success depends heavily on self-discipline. Learners who set clear goals and review regularly tend to benefit most, whereas those who merely watch videos passively often forget much of the material. Technology, in other words, is a tool rather than a guarantee.',Q(['The author\'s main point is that online learning:|helps, but needs active effort|always fails|replaces teachers|يفيد بشرط الانضباط.','"Nevertheless" is closest to:|However|Therefore|Also|تناقض.','Who benefits most?|Learners with clear goals who review|Passive viewers|Only adults|set clear goals and review.','"a tool rather than a guarantee" implies:|technology alone does not ensure learning|technology is useless|tools are expensive|استنتاج.'])],
+['Sleep and Memory','متقدم','During sleep, the brain does more than rest. Researchers believe it replays information gathered during the day and strengthens the connections that store it. Students who sacrifice sleep to revise may therefore remember less than they expect. Spreading study over several days, followed by adequate rest, is generally more effective than a single long night.',Q(['The passage mainly discusses:|the role of sleep in memory|how to stay awake|types of dreams|النوم والذاكرة.','"sacrifice" means:|give up|increase|measure|يضحي.','What is recommended?|Spaced study with rest|One long night|No revision|spreading study.','"it" in "it replays" refers to:|the brain|sleep|information|الضمير يعود على الدماغ.'])]
+];
+const SPEAK=[['التعريف بالنفس','What is your name and where are you from?','My name is Sara and I am from Riyadh.'],['في المطعم','What would you like to order?','I would like chicken with rice, please.'],['السؤال عن الطريق','Ask where the station is.','Excuse me, where is the station?'],['في المدرسة','What is your favorite subject and why?','I like science because it is interesting.'],['عند الطبيب','What is the problem?','I have a sore throat and a fever.'],['خطط المستقبل','What are you going to study?','I am going to study computer science.'],['التسوق','Ask about the price.','How much is this jacket?'],['الرأي','Do you think reading is important?','Yes, I think reading improves our vocabulary.']];
+const WRITE_WORDS=['school|مدرسة|🏫','friend|صديق|🤝','because|لأن|🧩','beautiful|جميل|🌸','family|عائلة|👨‍👩‍👧','Wednesday|الأربعاء|📅','library|مكتبة|📚','breakfast|فطور|🍳'];
+const FIXES=Q(['She go to school every day.|She goes to school every day.','I am agree with you.|I agree with you.','He don\'t like fish.|He doesn\'t like fish.','We was at home.|We were at home.','There is many people here.|There are many people here.','I have 16 years old.|I am 16 years old.']);
+const PARA=[['صف يومك (Describe your day)',40],['مدينتك المفضلة (Your favorite city)',60],['فوائد القراءة (The benefits of reading)',80],['هل التعلم عن بعد مفيد؟ (Is online learning useful?)',100]];
+const PAIRS=Q(['ship|sheep','bit|beat','pen|pan','fan|van','pig|big','sin|thin','right|light','chip|ship','cap|cup','thank|tank']);
+
+/* ---------- STEP ---------- */
+const STEPG=Q([
+'Neither of the answers ___ correct.|is|be|were being|neither of + جمع يعامل مفردًا في اللغة الرسمية.',
+'By the time we reached the station, the train ___.|had left|has left|leaves|الأسبق من ماضيين.',
+'She suggested ___ the meeting.|postponing|to postpone|postpone|suggest + ing.',
+'Not only ___ late, but he also forgot the file.|was he|he was|he is|التقديم بعد Not only يقلب الترتيب.',
+'The research, ___ took five years, is now complete.|which|that|what|جملة غير محددة.',
+'If I had known, I ___ you.|would have told|would tell|will tell|الشرط الثالث.',
+'He is used to ___ early.|waking up|wake up|woke up|be used to + ing.',
+'Hardly had she sat down ___ the phone rang.|when|than|then|Hardly ... when.',
+'The more you practise, ___ you become.|the better|better|the best|the + مقارنة.',
+'I would rather ___ at home.|stay|to stay|staying|would rather + مجرد.',
+'___ the heavy traffic, we arrived on time.|Despite|Although|However|despite + اسم.',
+'All the information ___ been checked.|has|have|are|information غير معدود.',
+'She asked me what time ___.|it was|was it|is it|سؤال منقول.',
+'You had better ___ now.|leave|to leave|leaving|had better + مجرد.',
+'He speaks English as ___ as his brother.|fluently|fluent|more fluently|as + ظرف + as.',
+'The committee insisted that he ___ present.|be|is being|will be|صيغة الطلب subjunctive.',
+'___ finished the report, she went home.|Having|Have|Has|participle للحدث الأسبق.',
+'There is ___ milk left; we must buy some.|little|few|many|غير معدود وقليل.',
+'No sooner had he arrived ___ it started to rain.|than|when|then|No sooner ... than.',
+'The house ___ roof was damaged is empty.|whose|which|who\'s|ملكية.',
+'I wish you ___ stop interrupting.|would|will|can|wish + would للتذمر.',
+'Each of the students ___ given a tablet.|was|were|are|each مفرد.',
+'It is high time we ___ home.|went|go|will go|It is high time + ماضٍ.',
+'He was too tired ___ any longer.|to work|working|for work|too ... to.']);
+const STEPV=Q([
+'The company plans to "expand" its services. (expand)|enlarge|cancel|hide|يوسّع.',
+'Her explanation was "concise". |brief|confusing|long|موجز.',
+'The medicine will "relieve" the pain.|ease|cause|measure|يخفف.',
+'Water is "scarce" in the desert.|rare|plentiful|clean|شحيح.',
+'They had to "postpone" the trip.|delay|enjoy|plan|يؤجل.',
+'The rules are "mandatory".|compulsory|optional|new|إلزامية.',
+'He made a "remarkable" recovery.|impressive|slow|partial|لافت.',
+'The study "reveals" a new pattern.|shows|hides|repeats|يكشف.',
+'We must "reduce" waste.|cut|store|sell|يقلل.',
+'The two accounts are "identical".|the same|different|false|متطابقان.',
+'The manager "rejected" the proposal.|refused|approved|read|رفض.',
+'Exercise is "beneficial" for health.|helpful|harmful|necessary evil|مفيد.',
+'The instructions were "ambiguous".|unclear|detailed|polite|غامضة.',
+'Prices "fluctuate" during the year.|change up and down|stay fixed|disappear|تتذبذب.',
+'She is "reluctant" to travel.|unwilling|excited|ready|مترددة.',
+'The region has "abundant" sunshine.|plentiful|little|harsh|وفير.']);
+const $=s=>document.querySelector(s), app=$('#app');
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const en=s=>`<span class="en" dir="auto">${esc(s)}</span>`;
+const KEY='english-journey-v1';
+const blank=()=>({name:'',xp:0,done:{},parts:{},words:{},errors:{},tests:[],best:{},level:0,last:'',accent:'en-US',sound:true,ui:'ar',badges:{}});
+let S=blank();try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- الصوت ---------- */
+let AC;
+function beep(fs,type='triangle'){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+const TTS='speechSynthesis' in window;
+function say(text,rate=.85){
+  if(!TTS)return toast('متصفحك لا يدعم النطق الصوتي. جرّب Chrome أو Safari');
+  speechSynthesis.cancel();
+  String(text).split('/').forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line);u.lang=S.accent;u.rate=rate;
+    const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')===S.accent);if(v)u.voice=v;if(/\/.+/.test(text))u.pitch=i%2?.8:1.15;speechSynthesis.speak(u)});
+}
+const spk=(t,label='🔊')=>`<button class="spk" data-say="${esc(t)}" aria-label="استمع">${label}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.rate?+b.dataset.rate:.85)});
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+function guide(m){$('#gtext').textContent=m}
+function confetti(){for(let i=0;i<50;i++){const c=el('<i class="conf"></i>');c.style.cssText=`left:${Math.random()*100}vw;background:${['#e7c15a','#4cc3f5','#fff'][i%3]};animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3600)}}
+function addXP(n){S.xp+=n;checkBadges();save();hud()}
+const BADGES=[['first','🌱 أول خطوة',()=>Object.keys(S.done).length>=1],['five','📗 خمسة دروس',()=>Object.keys(S.done).length>=5],['w50','🧠 50 كلمة',()=>Object.keys(S.words).length>=50],['xp500','⚡ 500 XP',()=>S.xp>=500],['xp2000','🚀 2000 XP',()=>S.xp>=2000],['s1','🥉 إتمام التأسيس',()=>stageDone(1)],['s2','🥈 إتمام بناء اللغة',()=>stageDone(2)],['s3','🎧 إتمام المهارات',()=>stageDone(3)],['s4','🥇 إتمام المتقدم',()=>stageDone(4)],['mock','🎓 أول محاكاة STEP',()=>S.tests.some(t=>t.kind==='mock')]];
+function checkBadges(){BADGES.forEach(([k,n,f])=>{if(!S.badges[k]&&f()){S.badges[k]=1;setTimeout(()=>toast('شارة جديدة: '+n),900)}})}
+
+/* ---------- المراحل والقفل ---------- */
+const STAGES=[[1,'🌱','Beginner','التأسيس من الصفر'],[2,'🧱','Elementary','بناء اللغة'],[3,'🎧','Intermediate','المهارات الأربع'],[4,'🏔️','Advanced','المستوى المتقدم'],[5,'🎓','STEP','الاستعداد لاختبار STEP']];
+const skillUnits=[...LISTEN.map((x,i)=>['L'+i]),...READ.map((x,i)=>['R'+i]),['S'],['W']].map(x=>x[0]);
+const ids=s=>s===3?skillUnits:LESSONS.filter(l=>l.stage===s).map(l=>l.id);
+const stageDone=s=>ids(s).every(i=>S.done[i]);
+function unlocked(l){if(l.stage<S.level)return true;const a=LESSONS.filter(x=>x.stage===l.stage),i=a.indexOf(l);return i===0||!!S.done[a[i-1].id]||!!S.done[l.id]}
+const pct=()=>{const all=[1,2,3,4].flatMap(ids);return Math.round(all.filter(i=>S.done[i]).length/all.length*100)};
+
+/* ---------- محرك الأسئلة ----------
+   {type:'mc'|'tf'|'order'|'fill'|'listen', prompt, audio, options, answer, why, rule, sim, key, skill} */
+function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim()}
+function logError(q,ok){
+  const k=q.key||q.prompt+'|'+q.answer;
+  if(!ok){const e=S.errors[k]||{n:0,ok:0,q};e.n++;e.ok=0;e.q=q;S.errors[k]=e}
+  else if(S.errors[k]){if(++S.errors[k].ok>=2)delete S.errors[k]}
+  save();
+}
+function renderQ(box,q,done,opt={}){
+  let answered=false;
+  box.innerHTML=`<div class="q">${q.passage?`<div class="passage en" dir="ltr">${esc(q.passage)}</div>`:''}
+    ${q.audio?`<div class="row">${spk(q.audio,'▶️ استمع')}<button class="spk" data-say="${esc(q.audio)}" data-rate="0.6">🐢 ببطء</button></div>`:''}
+    <h3 dir="auto">${esc(q.prompt)}</h3><div class="ans"></div><div class="fb" aria-live="polite"></div></div>`;
+  const A=box.querySelector('.ans'),F=box.querySelector('.fb');
+  if(q.audio&&!opt.noAuto)say(q.audio);
+  const finish=(given,ok)=>{
+    if(answered)return;answered=true;A.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+    if(opt.exam){done(ok,given);return}
+    logError(q,ok);
+    if(ok){beep([660,880]);F.className='fb good';F.innerHTML=`✅ ${['Excellent! ممتاز','Great job! أحسنت','Well done! رائع'][Math.random()*3|0]}${q.why?`<br><small>${esc(q.why)}</small>`:''}`;addXP(5)}
+    else{beep([220,170],'sawtooth');F.className='fb bad';F.innerHTML=`❌ ليست صحيحة<br><b>الإجابة الصحيحة:</b> ${en(q.answer)} ${spk(q.answer)}${q.why?`<br><b>السبب:</b> ${esc(q.why)}`:''}${q.rule?`<br><b>القاعدة:</b> ${esc(q.rule)}`:''}${q.sim?`<br><b>مثال مشابه:</b> ${en(q.sim)} ${spk(q.sim)}`:''}`}
+    const r=el('<div class="row"></div>');
+    if(!ok){const b=el('<button>🔁 أعد المحاولة</button>');b.onclick=()=>renderQ(box,q,done,{...opt,noAuto:true});r.append(b)}
+    const n=el('<button class="gold">التالي ←</button>');n.onclick=()=>done(ok,given);r.append(n);F.append(r);
+  };
+  if(q.type==='order'){
+    const line=el('<div class="built en" dir="ltr"></div>'),bank=el('<div class="row en" dir="ltr"></div>');let chosen=[];
+    let words=q.answer.split(' '),mix=shuffle(words);if(mix.join(' ')===q.answer)mix.reverse();
+    mix.forEach(w=>{const b=el(`<button>${esc(w)}</button>`);b.onclick=()=>{chosen.push([w,b]);b.hidden=true;draw()};bank.append(b)});
+    function draw(){line.innerHTML='';chosen.forEach(([w],i)=>{const c=el(`<button>${esc(w)}</button>`);c.onclick=()=>{chosen[i][1].hidden=false;chosen.splice(i,1);draw()};line.append(c)});
+      if(chosen.length===words.length){const g=chosen.map(x=>x[0]).join(' ');finish(g,norm(g)===norm(q.answer))}}
+    A.append(line,bank);
+  }else if(q.type==='fill'){
+    const f=el('<form class="row"><input class="en" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…"><button class="gold">تحقق</button></form>');
+    f.onsubmit=e=>{e.preventDefault();const v=f.firstElementChild.value.trim();if(v)finish(v,norm(v)===norm(q.answer))};A.append(f);
+  }else{
+    shuffle(q.options).forEach(o=>{const b=el(`<button class="opt" dir="auto">${esc(o)}</button>`);b.onclick=()=>{const ok=o===q.answer;if(!opt.exam){b.classList.add(ok?'ok':'no')}finish(o,ok)};A.append(b)});
+  }
+}
+/* تشغيل سلسلة أسئلة */
+function run(box,qs,end,title=''){
+  let i=0,right=0;
+  (function next(){
+    if(!box.isConnected)return;
+    if(i>=qs.length)return end(right,qs.length);
+    box.innerHTML=`<p class="muted">${title} ${i+1} / ${qs.length}</p><div></div>`;
+    renderQ(box.lastElementChild,qs[i],ok=>{if(ok)right++;i++;next()});
+  })();
+}
+
+/* ---------- بناء أسئلة الدرس ---------- */
+const meta=(l,q,i)=>({...q,rule:l.rule,sim:l.ex[i%l.ex.length][0],skill:l.en});
+const mcq=(a,skill='Grammar')=>a.map(x=>({type:'mc',prompt:x[0],options:x.slice(1,-1),answer:x[1],why:x[x.length-1],skill}));
+function sets(l){
+  const M=(a)=>a.map((x,i)=>meta(l,x,i));
+  return {
+    mc:M(mcq(l.q)),
+    tf:M(l.tf.map(t=>({type:'mc',prompt:'صح أم خطأ؟  '+t[0],options:['True ✔','False ✘'],answer:t[1]==='T'?'True ✔':'False ✘',why:t[1]==='T'?'الجملة صحيحة.':`${t[3]} الصواب: ${t[2]}`,key:l.id+t[0]}))),
+    order:M(l.ex.slice(0,3).map(e=>({type:'order',prompt:'رتّب الكلمات: '+e[1],answer:e[0],why:'ترتيب الجملة الإنجليزية: '+e[0]}))),
+    fill:M(l.fill.map(f=>({type:'fill',prompt:f[0],answer:f[1],why:f[2]}))),
+    listen:M(pick(l.words,4).map(w=>({type:'listen',prompt:'استمع ثم اختر معنى ما سمعت',audio:w[0],options:[w[1],...pick(l.words.filter(x=>x[1]!==w[1]),3).map(x=>x[1])],answer:w[1],why:`${w[0]} = ${w[1]}`,key:l.id+w[0]})))
+  };
+}
+const PARTS=[['mc','اختيار من متعدد'],['tf','صح وخطأ'],['order','ترتيب الكلمات'],['fill','إكمال الفراغ'],['listen','استمع وأجب']];
+
+/* ---------- الصفحات ---------- */
+let timer=null;
+const TIPS={stage:'أتمم الدروس بالترتيب.',skills:'استمع أكثر من مرة، ولا تستعجل.',lab:'استمع ثم كرّر بصوت عالٍ.',games:'العب لتثبت ما تعلمته!',step:'درّب نفسك على الوقت.',dash:'أخطاؤك دليلك لما تراجعه.',placement:'أجب بصدق، فهذا يحدد بدايتك الصحيحة.',speaking:'لا تخف من الخطأ عند التحدث.',writing:'ابدأ بحرف كبير وانتهِ بنقطة.'};
+function go(v,a){
+  clearInterval(timer);if(TTS)speechSynthesis.cancel();stopRec();app.innerHTML='';scrollTo(0,0);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  guide(TIPS[v]||'أنا معك، خطوة خطوة!');VIEWS[v](a);
+}
+const panel=(h='')=>{const p=el(`<section class="panel">${h}</section>`);app.append(p);return p};
+const tile=(icon,t,sub,fn,locked)=>{const b=el(`<button class="tile ${locked?'locked':''}"><span>${locked?'🔒':icon}</span><b>${t}</b><small>${sub||''}</small></button>`);b.onclick=fn;return b};
+const grid=p=>{const g=el('<div class="grid"></div>');p.append(g);return g};
+const back=(v,t='→ رجوع')=>{const b=el(`<button class="back">${t}</button>`);b.onclick=()=>go(v.split(':')[0],v.split(':')[1]);app.append(b)};
+
+const VIEWS={
+home(){
+  const hero=panel(`<div class="hero"><div><p class="badge" style="font-size:1.05rem;font-weight:700">👩‍🏫 إعداد المعلمة: حنان المطرفي</p><h1 class="en" dir="ltr">ENGLISH JOURNEY</h1><p class="en tag" dir="ltr">Your Journey Starts Here</p><p><b>من الصفر إلى الاحتراف | From Zero to STEP</b></p>
+  <p>أهلًا ${esc(S.name)||'بك'}! رحلتك تبدأ بحرف وتنتهي بالاستعداد لاختبار STEP.</p><div class="row start"></div></div>
+  <svg viewBox="0 0 220 160" aria-hidden="true"><path d="M10 140C60 140 40 90 100 90S140 40 200 30" fill="none" stroke="#e7c15a" stroke-width="5" stroke-dasharray="9 8"/><g font-size="30"><text x="0" y="150">🌱</text><text x="55" y="115">📘</text><text x="105" y="80">🎧</text><text x="145" y="62">✏️</text><text x="180" y="32">🎓</text></g></svg></div>`);
+  const r=hero.querySelector('.start');
+  const next=LESSONS.find(l=>l.stage>=(S.level||1)&&!S.done[l.id]&&unlocked(l))||LESSONS[0];
+  const b1=el('<button class="gold">🚀 ابدأ رحلتك</button>');b1.onclick=()=>S.level===5?go('step'):go('lesson',next.id);r.append(b1);
+  const b2=el('<button>🧭 اختبار تحديد المستوى</button>');b2.onclick=()=>go('placement');r.append(b2);
+  if(S.last){const b3=el('<button>↩️ تابع آخر درس</button>');b3.onclick=()=>go(...S.last.split(':'));r.append(b3)}
+  const st=panel(`<div class="stats"><div><b>${pct()}%</b>نسبة الإنجاز</div><div><b>${Object.keys(S.words).length}</b>كلمة تعلمتها</div><div><b>${Object.keys(S.done).length}</b>درسًا مكتملًا</div><div><b>${Object.keys(S.badges).length}</b>شارة</div></div><div class="track"><i style="width:${pct()}%"></i></div><p>${BADGES.map(([k,n])=>`<span class="badge ${S.badges[k]?'':'off'}">${n}</span>`).join('')}</p>`);
+  const m=panel('<h2>🗺️ خريطة الرحلة</h2>'),g=grid(m);
+  STAGES.forEach(([n,i,e,a])=>g.append(tile(i,`${n}. ${a}`,`<span class="en">${e}</span>${n<5?` · ${ids(n).filter(x=>S.done[x]).length}/${ids(n).length}`:''}`,()=>go(n===5?'step':n===3?'skills':'stage',n))));
+  guide(S.level?'تابع من حيث توقفت. خطوة صغيرة كل يوم تكفي!':'إن كنت تعرف شيئًا من الإنجليزية فابدأ باختبار تحديد المستوى.');
+},
+stage(n){
+  n=+n;back('home');const s=STAGES[n-1];
+  const p=panel(`<h2>${s[1]} ${s[3]} · <span class="en">${s[2]}</span></h2><p class="muted">يفتح كل درس بعد إتمام الذي قبله.</p>`),g=grid(p);
+  LESSONS.filter(l=>l.stage===n).forEach(l=>{const u=unlocked(l);g.append(tile(S.done[l.id]?'✅':l.words[0][2],l.ar,`<span class="en">${l.en}</span>`,()=>u?go('lesson',l.id):toast('أكمل الدرس السابق أولًا 🔒'),!u))});
+  if(stageDone(n)){const c=el('<button class="gold">📜 شهادة إتمام المرحلة</button>');c.onclick=()=>go('cert',n);p.append(c)}
+},
+lesson(id){
+  const l=LESSONS.find(x=>x.id===id);if(!unlocked(l)){toast('الدرس مقفل');return go('stage',l.stage)}
+  S.last='lesson:'+id;save();back('stage:'+l.stage);
+  panel(`<h2>${l.ar} · <span class="en">${l.en}</span></h2><p>🎯 <b>الهدف:</b> ${l.goal}</p><div class="rule">💡 <b>الشرح:</b> ${esc(l.rule)}</div>`);
+  if(id.startsWith('abc')){
+    const p=panel('<h3>🔤 الحروف: الاسم والصوت</h3>'),g=grid(p);
+    ABC.slice(id==='abc1'?0:13,id==='abc1'?13:26).forEach(x=>g.append(el(`<div class="card"><div class="letter en">${x[0]} ${x[0].toLowerCase()}</div><div class="en" dir="ltr">${x[1]} · ${x[2]}</div><div class="big">${x[5]}</div><div class="en">${x[3]}</div><small>${x[4]}</small><div class="row">${spk(x[0],'🔤 الاسم')}${spk(x[3],'🔊 الكلمة')}</div></div>`)));
+  }
+  const w=panel('<h3>🖼️ المفردات (استمع ثم كرّر)</h3>'),g=grid(w);
+  l.words.forEach(x=>{const c=el(`<div class="card"><div class="big">${x[2]}</div><div class="en"><b>${esc(x[0])}</b></div><small>${x[1]}</small><div class="row">${spk(x[0])}<button class="spk" data-say="${esc(x[0])}" data-rate="0.55">🐢</button></div></div>`);c.onclick=()=>{if(!S.words[x[0]]){S.words[x[0]]=x[1];checkBadges();save();hud()}c.classList.add('seen')};if(S.words[x[0]])c.classList.add('seen');g.append(c)});
+  panel(`<h3>📝 أمثلة من الحياة</h3>${l.ex.map((e,i)=>`<div class="exline"><span class="big">${([...l.words,...ABC.map(x=>[x[3],x[4],x[5]])].find(w=>new RegExp('\\b'+w[0]+'\\b','i').test(e[0]))||[0,0,'💬'])[2]}</span><div>${en(e[0])}<br><small>${e[1]}</small></div>${spk(e[0])}</div>`).join('')}`);
+  const pr=panel('<h3>🎮 التمارين</h3><p class="muted">أكمل الخمسة ثم الاختبار الختامي (النجاح 70%).</p><div class="row tabs"></div><div class="stage"></div>'),tabs=pr.querySelector('.tabs'),box=pr.querySelector('.stage');
+  S.parts[id]=S.parts[id]||{};const P=S.parts[id];
+  function drawTabs(cur){
+    tabs.innerHTML='';
+    PARTS.forEach(([k,n])=>{const b=el(`<button class="${cur===k?'on':''}">${P[k]?'✅ ':''}${n}</button>`);b.onclick=()=>{drawTabs(k);run(box,sets(l)[k],()=>{P[k]=1;save();drawTabs(k);box.innerHTML='<p class="fb good">✅ أنهيت هذا التمرين. انتقل للتالي.</p>'},n)};tabs.append(b)});
+    const all=PARTS.every(([k])=>P[k]),f=el(`<button class="gold">${all?'🏁':'🔒'} الاختبار الختامي</button>`);
+    f.onclick=()=>{if(!all)return toast('أكمل التمارين الخمسة أولًا');drawTabs('final');const s=sets(l);run(box,[...pick(s.mc,3),...pick(s.listen,2),...pick(s.fill,1),...pick(s.order,1),...pick(s.tf,1)],(r,t)=>{
+      const sc=Math.round(r/t*100);S.tests.push({kind:'lesson',name:l.en,score:sc,d:Date.now()});S.tests=S.tests.slice(-80);
+      if(sc>=70){const first=!S.done[id];S.done[id]=sc;l.words.forEach(w=>S.words[w[0]]=w[1]);if(first)addXP(50);save();beep([523,659,784,1047]);confetti();
+        const nx=LESSONS[LESSONS.indexOf(l)+1];box.innerHTML=`<div class="fb good">🎉 نجحت بنسبة ${sc}%</div>`;const b=el('<button class="gold">الدرس التالي ←</button>');b.onclick=()=>nx&&nx.stage===l.stage?go('lesson',nx.id):go('stage',l.stage);box.append(b)}
+      else box.innerHTML=`<div class="fb bad">نتيجتك ${sc}% — تحتاج 70%. راجع الشرح ثم أعد المحاولة.</div>`;save();
+    },'الختامي')};tabs.append(f);
+  }
+  drawTabs();guide('اضغط كل بطاقة كلمة واستمع، ثم كرّر بصوت عالٍ.');
+},
+skills(){
+  back('home');
+  const sec=(t,items)=>{const g=grid(panel(`<h2>${t}</h2>`));items.forEach(x=>g.append(tile(S.done[x[2]]?'✅':x[0],x[1],x[4]||'',x[3])))};
+  sec('🎧 الاستماع Listening',LISTEN.map((x,i)=>['🎧',`<span class="en">${x[0]}</span>`,'L'+i,()=>go('listening',i)]));
+  sec('📖 القراءة Reading',READ.map((x,i)=>['📖',`<span class="en">${x[0]}</span>`,'R'+i,()=>go('reading',i),x[1]]));
+  sec('🗣️ التحدث والكتابة',[['🗣️','محادثات ومواقف','S',()=>go('speaking')],['✍️','ورشة الكتابة','W',()=>go('writing')]]);
+  if(stageDone(3)){const c=el('<button class="gold">📜 شهادة المرحلة الثالثة</button>');c.onclick=()=>go('cert',3);app.append(c)}
+},
+listening(i){comprehension(+i,'L')},
+reading(i){comprehension(+i,'R')},
+speaking(){
+  back('skills');S.last='speaking';const p=panel('<h2>🗣️ مواقف من الحياة</h2><p>استمع للسؤال، أجب بصوتك، ثم قارن بالإجابة النموذجية. يكتمل القسم بعد التدرب على 5 مواقف.</p>');const did=new Set();
+  SPEAK.forEach((s,i)=>{const c=el(`<div class="card wide"><b>${s[0]}</b><div>${en(s[1])} ${spk(s[1])}</div><div class="row"><button class="show">إظهار إجابة نموذجية</button></div><div class="model" hidden>${en(s[2])} ${spk(s[2])}<div class="mic"></div></div></div>`);
+    c.querySelector('.show').onclick=()=>{c.querySelector('.model').hidden=false;micTools(c.querySelector('.mic'),s[2],()=>{});did.add(i);if(did.size>=5&&!S.done.S){S.done.S=1;addXP(50);confetti();toast('أكملت قسم التحدث 🎉')}};p.append(c)});
+},
+writing(){
+  back('skills');S.last='writing';
+  const p=panel('<h2>✍️ ورشة الكتابة</h2><p>أنجز الأقسام الثلاثة الأولى ثم اكتب فقرة.</p><div class="row tabs"></div><div class="stage"></div>'),box=p.querySelector('.stage'),ok={};
+  const fin=k=>{ok[k]=1;box.innerHTML='<p class="fb good">✅ أحسنت!</p>';if(ok.w&&ok.o&&ok.f&&ok.p&&!S.done.W){S.done.W=1;addXP(60);confetti();toast('أكملت ورشة الكتابة 🎉')}};
+  [['كتابة الكلمات',()=>run(box,pick(WRITE_WORDS,6).map(x=>{const[w,a,i]=x.split('|');return{type:'fill',prompt:`${i} اكتب ما تسمع (${a})`,audio:w,answer:w,why:'تهجئتها: '+w.split('').join('-'),skill:'Writing'}}),()=>fin('w'))],
+   ['ترتيب الجمل',()=>run(box,pick(LESSONS.flatMap(l=>l.ex),5).map(e=>({type:'order',prompt:e[1],answer:e[0],skill:'Writing'})),()=>fin('o'))],
+   ['تصحيح الأخطاء',()=>run(box,FIXES.map(f=>({type:'fill',prompt:'صحّح الجملة: '+f[0],answer:f[1],why:'الصواب: '+f[1],skill:'Writing'})),()=>fin('f'))],
+   ['كتابة فقرة',()=>{box.innerHTML=`<select>${PARA.map((x,i)=>`<option value="${i}">${x[0]} — ${x[1]} كلمة</option>`).join('')}</select><textarea class="en" dir="ltr" rows="8" placeholder="Write here…"></textarea><button class="gold">افحص فقرتي</button><div class="res"></div>`;
+     box.querySelector('button').onclick=()=>{const t=box.querySelector('textarea').value.trim(),min=PARA[box.querySelector('select').value][1],w=t.split(/\s+/).filter(Boolean),sn=t.split(/[.!?]+/).filter(x=>x.trim());
+       const c=[[w.length>=min,`عدد الكلمات ${w.length} من ${min}`],[sn.length>=4,`عدد الجمل ${sn.length} (المطلوب 4 على الأقل)`],[sn.length&&sn.every(x=>/^\s*["']?[A-Z]/.test(x)),'كل جملة تبدأ بحرف كبير'],[/[.!?]$/.test(t),'تنتهي بعلامة ترقيم'],[!/\bi\b/.test(t),'الضمير I مكتوب كبيرًا'],[/\b(and|but|because|so|also|however|then|first)\b/i.test(t),'استخدمت أدوات ربط']];
+       box.querySelector('.res').innerHTML=c.map(x=>`<div>${x[0]?'✅':'⚠️'} ${x[1]}</div>`).join('')+'<small>هذا فحص للشكل فقط ولا يصحح القواعد أو المعنى. اعرض فقرتك على معلمك.</small>';
+       if(c.filter(x=>x[0]).length>=5){ok.p=1;addXP(10);if(ok.w&&ok.o&&ok.f)fin('p')}}}]
+  ].forEach(([n,f])=>{const b=el(`<button>${n}</button>`);b.onclick=f;p.querySelector('.tabs').append(b)});
+},
+lab(){
+  const p=panel(`<h2>🎙️ PRONUNCIATION LAB · معمل النطق</h2><div class="row"><button data-a="en-US">🇺🇸 أمريكي</button><button data-a="en-GB">🇬🇧 بريطاني</button></div><p class="muted">${TTS?'النطق من أصوات جهازك؛ توفر اللهجة يعتمد على الأصوات المثبتة فيه.':'⚠️ متصفحك لا يدعم النطق الصوتي.'}</p><div class="row tabs"></div><div class="stage"></div>`),box=p.querySelector('.stage');
+  const acc=()=>p.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===S.accent));
+  p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.accent=b.dataset.a;save();acc();say('Hello! This is your new accent.')});acc();
+  const tabs=[['الحروف',()=>box.innerHTML='<div class="row en" dir="ltr">'+ABC.map(x=>spk(x[0],x[0]+x[0].toLowerCase())).join('')+'</div>'],
+  ['الكلمات',()=>box.innerHTML='<div class="row en" dir="ltr">'+pick(LESSONS.flatMap(l=>l.words),30).map(w=>spk(w[0],w[2]+' '+esc(w[0]))).join('')+'</div>'],
+  ['الجمل',()=>box.innerHTML=pick(LESSONS.flatMap(l=>l.ex),10).map(e=>`<div class="exline"><div>${en(e[0])}<br><small>${e[1]}</small></div>${spk(e[0])}</div>`).join('')],
+  ['أصوات متشابهة',()=>run(box,shuffle(PAIRS).map(x=>{const a=x[Math.random()*2|0];return{type:'listen',prompt:'أي كلمة سمعت؟',audio:a,options:x,answer:a,why:'قارن: '+x.join(' / '),skill:'Listening',key:'pair'+x[0]+a}}),(r,t)=>box.innerHTML=`<p class="fb good">نتيجتك ${r}/${t}</p>`)],
+  ['محادثات',()=>box.innerHTML=LISTEN.map(d=>`<div class="card wide"><b class="en">${d[0]}</b> ${spk(d[1],'▶️ المحادثة')}${d[1].split('/').map(x=>`<div class="exline">${en(x)}${spk(x)}</div>`).join('')}</div>`).join('')],
+  ['تدرّب بصوتك',()=>{box.innerHTML='<select></select><div class="target"></div><div class="mic"></div>';const s=box.querySelector('select'),list=[...SPEAK.map(x=>x[2]),...pick(LESSONS.flatMap(l=>l.words),12).map(w=>w[0])];s.innerHTML=list.map(x=>`<option>${esc(x)}</option>`).join('');
+    const set=()=>{stopRec();box.querySelector('.target').innerHTML=`<h2>${en(s.value)}</h2>${spk(s.value,'🔊 النموذج')}`;micTools(box.querySelector('.mic'),s.value)};s.onchange=set;set()}]];
+  tabs.forEach(([n,f])=>{const b=el(`<button>${n}</button>`);b.onclick=()=>{stopRec();p.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));f()};p.querySelector('.tabs').append(b)});
+},
+games(){
+  const p=panel('<h2>🎮 الألعاب والتحديات</h2>'),g=grid(p),box=panel('<div class="stage"><p class="muted">اختر لعبة.</p></div>').firstChild;
+  const words=LESSONS.filter(l=>S.level>=l.stage||l.stage===1||unlocked(l)).flatMap(l=>l.words);
+  const hunter=(n,listen)=>pick(words,n).map(w=>({type:'mc',prompt:listen?'ماذا سمعت؟':`صِد الكلمة: ${w[2]} ${w[1]}`,audio:listen?w[0]:'',options:[w[0],...pick([...new Set(words.map(x=>x[0]))].filter(x=>x!==w[0]),3)],answer:w[0],why:`${w[0]} = ${w[1]}`,skill:listen?'Listening':'Vocabulary'}));
+  const gram=n=>pick(mcq([...LESSONS.filter(l=>l.stage===(S.level>=4?4:2)).flatMap(l=>l.q)]),n);
+  const end=(k,xp)=>(r,t)=>{S.best[k]=Math.max(S.best[k]||0,r);addXP(r*xp);confetti();box.innerHTML=`<div class="fb good">نتيجتك ${r}/${t} · أفضل نتيجة ${S.best[k]} · +${r*xp} XP</div>`};
+  const play=f=>{clearInterval(timer);f();box.scrollIntoView({behavior:'smooth'})};
+  [['🏹','صائد الكلمات',()=>run(box,hunter(8),end('hunt',3))],
+   ['🧠','تحدي القواعد',()=>run(box,gram(8),end('gram',4))],
+   ['🧩','ترتيب الجمل',()=>run(box,pick(LESSONS.filter(l=>l.stage<3).flatMap(l=>l.ex),6).map(e=>({type:'order',prompt:e[1],answer:e[0],skill:'Writing'})),end('order',4))],
+   ['👂','تحدي الاستماع',()=>run(box,hunter(8,true),end('ear',3))],
+   ['🃏','بطاقات المفردات',()=>{let list=shuffle(Object.entries(S.words));if(!list.length)list=words.slice(0,20).map(w=>[w[0],w[1]]);let i=0,f=false;
+      const draw=()=>{box.innerHTML=`<p class="muted">${i+1}/${list.length} · اضغط البطاقة لقلبها</p><button class="flash">${f?esc(list[i][1]):en(list[i][0])}</button><div class="row">${spk(list[i][0])}<button class="prev">السابق</button><button class="next">التالي</button></div>`;
+        box.querySelector('.flash').onclick=()=>{f=!f;draw()};box.querySelector('.next').onclick=()=>{i=(i+1)%list.length;f=false;draw()};box.querySelector('.prev').onclick=()=>{i=(i-1+list.length)%list.length;f=false;draw()}};draw()}],
+   ['🎡','عجلة الأسئلة',()=>{const cats=[['مفردات',()=>hunter(1)],['قواعد',()=>gram(1)],['استماع',()=>hunter(1,true)],['معاني',()=>mcq(pick(STEPV,1),'Vocabulary')],['ترتيب',()=>pick(LESSONS.flatMap(l=>l.ex),1).map(e=>({type:'order',prompt:e[1],answer:e[0],skill:'Writing'}))],['STEP',()=>mcq(pick(STEPG,1))]];let turn=0;
+      box.innerHTML=`<div class="wheelwrap"><b>▼</b><div class="wheel">${cats.map((c,i)=>`<span style="transform:rotate(${i*60+30}deg) translateY(-85px)">${c[0]}</span>`).join('')}</div></div><button class="gold">أدر العجلة</button><div></div>`;
+      const b=box.querySelector('button'),w=box.querySelector('.wheel'),area=box.lastElementChild;
+      b.onclick=()=>{b.disabled=true;area.innerHTML='';const k=Math.random()*6|0;turn+=1440;w.style.transform=`rotate(${turn-(k*60+30)}deg)`;setTimeout(()=>{if(!area.isConnected)return;b.disabled=false;run(area,cats[k][1](),r=>{if(r)addXP(10);area.innerHTML=r?'<p class="fb good">+10 XP</p>':'<p>أدر العجلة مرة أخرى</p>'},cats[k][0])},2100)}}],
+   ['⏱️','تحدي 60 ثانية',()=>{let t=60,score=0;box.innerHTML='<div class="row"><b class="clock">60</b><span class="sc">0</span></div><div></div>';const area=box.lastElementChild,clock=box.querySelector('.clock');
+      const next=()=>{const q=hunter(1)[0];renderQ(area,q,()=>{},{exam:true});area.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(b.textContent===q.answer){score++;beep([880])}else{beep([200],'sawtooth');toast('الصحيح: '+q.answer)}box.querySelector('.sc').textContent=score;setTimeout(()=>{if(t>0&&area.isConnected)next()},250)}))};
+      timer=setInterval(()=>{clock.textContent=--t;if(t<=0){clearInterval(timer);end('sixty',2)(score,score)}},1000);next()}],
+   ['🏆','المسابقة الأسبوعية',()=>{const wk=Math.floor((Date.now()/864e5+4)/7);let s=wk;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+      const bank=mcq([...STEPG,...STEPV]).map(q=>[rnd(),q]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+      run(box,bank,(r,t)=>{const k='week'+wk;const first=S.best[k]===undefined;S.best[k]=Math.max(S.best[k]||0,r);if(first)addXP(r*10);save();box.innerHTML=`<div class="fb good">نتيجة هذا الأسبوع ${r}/${t} · أفضل ${S.best[k]}</div><small>الأسئلة نفسها للجميع طوال الأسبوع. الترتيب بين المتعلمين يحتاج خادمًا وقاعدة بيانات.</small>`},'أسئلة الأسبوع')}]
+  ].forEach(([i,n,f])=>g.append(tile(i,n,'',()=>play(f))));
+},
+placement(){
+  back('home');
+  const lv=(stage,n)=>mcq(pick(LESSONS.filter(l=>l.stage===stage).flatMap(l=>l.q),n));
+  const rd=(i,k)=>mcq(pick(READ[i][3],k),'Reading').map(q=>({...q,passage:READ[i][2]}));
+  const ls=(i,k)=>mcq(pick(LISTEN[i][2],k),'Listening').map(q=>({...q,audio:LISTEN[i][1]}));
+  const voc=(stage,n)=>{const w=LESSONS.filter(l=>l.stage===stage).flatMap(l=>l.words);return pick(w,n).map(x=>({type:'mc',prompt:'ما معنى: '+x[0],options:[x[1],...pick(w.filter(y=>y[1]!==x[1]),3).map(y=>y[1])],answer:x[1],skill:'Vocabulary'}))};
+  const blocks=[[...voc(1,3),...lv(1,3),...ls(0,1),...rd(0,1)],[...voc(2,2),...lv(2,4),...ls(2,1),...rd(1,1)],[...voc(4,2),...lv(4,4),...ls(5,1),...rd(3,1)]];
+  const p=panel('<h2>🧭 اختبار تحديد المستوى</h2><p>ثلاث مجموعات متدرجة تشمل المفردات والقواعد والقراءة والاستماع. يتوقف الاختبار عند المجموعة التي لا تبلغ فيها 70%. لا بأس أن تختار "لا أعرف".</p><button class="gold">ابدأ الاختبار</button><div></div>'),box=p.lastElementChild,res={};let b=0;
+  const block=()=>{const qs=blocks[b];let i=0,r=0;
+    (function nx(){if(!box.isConnected)return;if(i>=qs.length){if(r/qs.length>=.7&&b<2){b++;return block()}return report(r/qs.length>=.7?3:b)}
+      const q={...qs[i]};q.options=[...q.options,'لا أعرف'];box.innerHTML=`<p class="muted">المجموعة ${b+1} — ${i+1}/${qs.length}</p><div></div>`;
+      renderQ(box.lastElementChild,q,ok=>{const s=res[q.skill]=res[q.skill]||[0,0];s[1]++;if(ok){s[0]++;r++}i++;nx()},{exam:true})})()};
+  const report=passed=>{S.level=[1,2,4,5][passed];const tot=Object.values(res).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);S.tests.push({kind:'placement',name:'تحديد المستوى',score:Math.round(tot[0]/tot[1]*100),skills:res,d:Date.now()});save();
+    const names=['مبتدئ (Beginner)','أساسي (Elementary)','متوسط (Intermediate)','متقدم (Advanced)'],weak=Object.entries(res).filter(([,s])=>s[0]/s[1]<.6).map(x=>x[0]);
+    box.innerHTML=`<h3>📋 تقريرك: ${names[passed]}</h3>${Object.entries(res).map(([k,s])=>`<div>${en(k)}: ${s[0]}/${s[1]}<div class="track"><i style="width:${s[0]/s[1]*100}%"></i></div></div>`).join('')}<p><b>نقاط تحتاج تقوية:</b> ${weak.join('، ')||'لا توجد ضعف واضحة'}</p><p><b>نقطة البداية المقترحة:</b> ${STAGES[S.level-1][3]}. المراحل السابقة مفتوحة لك للمراجعة.</p>`;
+    const g=el('<button class="gold">اذهب إلى نقطة البداية ←</button>');g.onclick=()=>go(S.level===5?'step':'stage',S.level);box.append(g)};
+  p.querySelector('button').onclick=e=>{e.target.remove();block()};
+},
+step(){
+  back('home');
+  const p=panel('<h2 class="en">STEP EXAM PREPARATION</h2><div class="rule">⚠️ جميع الأسئلة هنا <b>تدريبية من إعداد المنصة</b>، وليست أسئلة رسمية ولا مسربة. توزيع المحاكاة: قراءة 40% · قواعد 40% · استماع 20%. بعض المصادر تذكر قسم تحليل كتابي منفصلًا، فراجع موقع هيئة تقويم التعليم والتدريب قبل اختبارك.</div>'),g=grid(p);
+  [['📖','Reading Comprehension','reading'],['🧱','Grammar & Structure','grammar'],['🎧','Listening','listening'],['🔤','Vocabulary','vocab']].forEach(([i,n,k])=>g.append(tile(i,`<span class="en">${n}</span>`,'شرح وتدريب',()=>go('section',k))));
+  g.append(tile('📝','اختبار محاكي','40 سؤالًا · 48 دقيقة',()=>go('mock',40)));g.append(tile('⚡','محاكي مصغر','20 سؤالًا · 24 دقيقة',()=>go('mock',20)));
+},
+section(k){
+  back('step');S.last='section:'+k;
+  const I={reading:['Reading Comprehension','نصوص يتبعها أسئلة عن الفكرة الرئيسية والتفاصيل ومعنى المفردة والاستنتاج ومرجع الضمير.','اقرأ السؤال أولًا، ثم الجملة الأولى من كل فقرة، وابحث عن الكلمات المفتاحية. لا تعتمد على معلوماتك الخارجية.'],
+   grammar:['Grammar & Structure','جمل ناقصة تختار لها التركيب الصحيح.','حدد الزمن من الكلمات الدالة، ثم طابق الفاعل مع الفعل، ثم احذف الخيارات المستحيلة.'],
+   listening:['Listening','محادثات ومحاضرات قصيرة ثم أسئلة.','اقرأ الخيارات قبل التشغيل إن أمكن، وانتبه لما بعد but و however، وللأرقام.'],
+   vocab:['Vocabulary','تحديد معنى الكلمة من السياق.','عوّض كل خيار في الجملة، واستدل بالسوابق واللواحق.']}[k];
+  const p=panel(`<h2 class="en">${I[0]}</h2><p><b>طبيعة الأسئلة:</b> ${I[1]}</p><p><b>الاستراتيجية:</b> ${I[2]}</p><div class="row"></div><div class="stage"></div>`),row=p.querySelector('.row'),box=p.querySelector('.stage');
+  const bank=lv=>{if(k==='grammar')return mcq(pick(lv===1?LESSONS.filter(l=>l.stage===2).flatMap(l=>l.q):lv===2?LESSONS.filter(l=>l.stage===4).flatMap(l=>l.q):STEPG,8));
+    if(k==='vocab')return mcq(pick(STEPV,8),'Vocabulary');
+    const src=k==='reading'?READ:LISTEN,set=[src.slice(0,2),src.slice(2,4),src.slice(src.length-2)][lv-1];
+    return set.flatMap(x=>k==='reading'?mcq(x[3],'Reading').map(q=>({...q,passage:x[2]})):mcq(x[2],'Listening').map(q=>({...q,audio:x[1]})))};
+  (k==='vocab'?['تدريب']:['سهل','متوسط','بمستوى STEP']).forEach((n,i)=>{const b=el(`<button>${n}</button>`);b.onclick=()=>{clearInterval(timer);const qs=bank(k==='vocab'?3:i+1);let t=qs.length*60;
+    box.innerHTML='<p>⏱️ <b class="clock"></b></p><div></div>';const c=box.querySelector('.clock'),show=()=>c.textContent=`${t/60|0}:${String(t%60).padStart(2,'0')}`;show();
+    timer=setInterval(()=>{if(t>0){t--;show();if(!t)toast('انتهى الوقت المقترح — أكمل ثم راجع سرعتك')}},1000);
+    run(box.lastElementChild,qs,(r,n2)=>{clearInterval(timer);S.tests.push({kind:'step',name:I[0],score:Math.round(r/n2*100),d:Date.now()});addXP(r*3);save();box.innerHTML=`<p class="fb good">نتيجتك ${r}/${n2}. راجع أخطاءك في "تقدمي".</p>`})};row.append(b)});
+},
+mock(n){
+  n=+n;back('step');const nr=n*.4,ng=n*.4,nl=n*.2;
+  const rq=shuffle(READ).flatMap(x=>mcq(x[3],'Reading').map(q=>({...q,passage:x[2]}))).slice(0,nr);
+  const gq=mcq(pick(STEPG,ng));
+  const lq=shuffle(LISTEN).flatMap(x=>mcq(x[2],'Listening').map(q=>({...q,audio:x[1]}))).slice(0,nl);
+  const qs=[...rq,...gq,...lq],ans=Array(qs.length),plays={};let i=0,t=n*72,started=false;
+  const p=panel(`<h2>📝 اختبار محاكي (تدريبي)</h2><p>${rq.length} قراءة · ${gq.length} قواعد · ${lq.length} استماع · ${n*1.2} دقيقة. لا تظهر الإجابات حتى التسليم.</p><button class="gold">ابدأ</button><div></div>`),box=p.lastElementChild;
+  const show=()=>{const q=qs[i];box.innerHTML=`<div class="row"><b class="clock"></b><span>سؤال ${i+1}/${qs.length} — ${en(q.skill)}</span></div><div></div><div class="row"><button class="pv">السابق</button><button class="nx">التالي</button><button class="gold sb">تسليم</button></div><div class="row dots"></div>`;
+    renderQ(box.children[1],q,()=>{},{exam:true,noAuto:true});
+    box.querySelectorAll('.opt').forEach(b=>{if(ans[i]===b.textContent)b.classList.add('on');b.addEventListener('click',()=>{ans[i]=b.textContent;show()})});
+    box.querySelector('.pv').onclick=()=>{if(i){i--;show()}};box.querySelector('.nx').onclick=()=>{if(i<qs.length-1){i++;show()}};
+    box.querySelector('.sb').onclick=()=>{const left=qs.length-ans.filter(Boolean).length;if(!left||confirm(`بقي ${left} سؤال دون إجابة. تسليم؟`))submit()};
+    qs.forEach((_,k)=>{const d=el(`<button class="dot ${ans[k]?'on':''} ${k===i?'cur':''}">${k+1}</button>`);d.onclick=()=>{i=k;show()};box.querySelector('.dots').append(d)});clock()};
+  const clock=()=>{const c=box.querySelector('.clock');if(c)c.textContent=`⏱️ ${t/60|0}:${String(t%60|0).padStart(2,'0')}`};
+  const submit=()=>{clearInterval(timer);if(TTS)speechSynthesis.cancel();const sk={};let r=0;const wrong=[];
+    qs.forEach((q,k)=>{const ok=ans[k]===q.answer,s=sk[q.skill]=sk[q.skill]||[0,0];s[1]++;if(ok){s[0]++;r++}else wrong.push([q,ans[k]]);logError(q,ok)});
+    const sc=Math.round(r/qs.length*100);S.tests.push({kind:'mock',name:'محاكاة STEP',score:sc,skills:sk,d:Date.now()});addXP(r*3);save();
+    box.innerHTML=`<h3>نتيجتك التدريبية: ${sc}% (${r}/${qs.length})</h3>${Object.entries(sk).map(([k,s])=>`<div>${en(k)}: ${s[0]}/${s[1]}<div class="track"><i style="width:${s[0]/s[1]*100}%"></i></div></div>`).join('')}<small>هذه نسبة إجابات صحيحة في المنصة، وليست درجة STEP رسمية.</small><h3>تحليل الأخطاء</h3>${wrong.map(([q,a])=>`<div class="card wide" dir="auto"><b>${en(q.prompt)}</b><div>إجابتك: ${esc(a||'—')}</div><div>✅ ${en(q.answer)}</div><small>${esc(q.why||'')}</small>${q.audio?spk(q.audio,'▶️ أعد الاستماع'):''}</div>`).join('')||'<p>لا أخطاء 🎉</p>'}`;scrollTo(0,0)};
+  p.querySelector('button').onclick=e=>{e.target.remove();show();timer=setInterval(()=>{t--;clock();if(t<=0){toast('انتهى الوقت');submit()}},1000)};
+},
+dash(){
+  const sk={};S.tests.forEach(t=>Object.entries(t.skills||{}).forEach(([k,s])=>{sk[k]=sk[k]||[0,0];sk[k][0]+=s[0];sk[k][1]+=s[1]}));
+  const rank=Object.entries(sk).map(([k,s])=>[k,Math.round(s[0]/s[1]*100)]).sort((a,b)=>b[1]-a[1]);
+  const errs=Object.entries(S.errors).sort((a,b)=>b[1].n-a[1].n);
+  const mocks=S.tests.filter(t=>t.kind==='mock').slice(-3),avg=mocks.length?Math.round(mocks.reduce((a,t)=>a+t.score,0)/mocks.length):null;
+  const next=LESSONS.filter(l=>l.stage>=(S.level||1)&&l.stage<5&&!S.done[l.id]&&unlocked(l)).slice(0,2);
+  const p=panel(`<h2>📊 لوحة المتعلم</h2><input id="nm" maxlength="40" placeholder="اسمك (يظهر في الشهادة)" value="${esc(S.name)}">
+  <div class="stats"><div><b>${S.level?STAGES[S.level-1][2]:'—'}</b>المستوى الحالي</div><div><b>${Math.floor(S.xp/200)+1}</b>مستوى XP (${S.xp})</div><div><b>${Object.keys(S.done).length}</b>دروس مكتملة</div><div><b>${pct()}%</b>التقدم</div><div><b>${Object.keys(S.words).length}</b>مفردات</div></div>
+  <h3>القواعد التي أتقنتها (85% فأكثر)</h3><p>${LESSONS.filter(l=>l.stage>1&&S.done[l.id]>=85).map(l=>`<span class="badge">${l.ar}</span>`).join('')||'لا شيء بعد'}</p>
+  <h3>نقاط القوة والضعف</h3>${rank.map(([k,v])=>`<div>${v>=70?'💪':'🔧'} ${en(k)} ${v}%<div class="track"><i style="width:${v}%"></i></div></div>`).join('')||'<p>أجرِ اختبار تحديد المستوى أو محاكاة STEP لتظهر.</p>'}
+  <h3>المستوى المتوقع في STEP</h3><p>${avg===null?'يحتاج محاكاة واحدة على الأقل.':`متوسط آخر ${mocks.length} محاكاة: <b>${avg}%</b> — ${avg>=80?'استعداد قوي':avg>=60?'استعداد متوسط':'تحتاج مزيدًا من التدريب'}. هذا مؤشر تدريبي وليس توقعًا رسميًا للدرجة.`}</p>
+  <h3>توصيات لك</h3><div class="row recs"></div>
+  <h3>نتائج الاختبارات</h3>${S.tests.slice(-8).reverse().map(t=>`<div>${new Date(t.d).toLocaleDateString('ar-SA-u-ca-gregory')} · ${esc(t.name)} · <b>${t.score}%</b></div>`).join('')||'<p>لا توجد بعد</p>'}
+  <h3>الأخطاء المتكررة</h3>${errs.slice(0,6).map(([,e])=>`<div>×${e.n} ${en(e.q.prompt)} ← ${en(e.q.answer)}</div>`).join('')||'<p>لا أخطاء مسجلة</p>'}<div class="row acts"></div>`);
+  p.querySelector('#nm').oninput=e=>{S.name=e.target.value.trim();save()};
+  const recs=p.querySelector('.recs'),add=(t,f)=>{const b=el(`<button>${t}</button>`);b.onclick=f;recs.append(b)};
+  if(!S.level)add('اختبار تحديد المستوى',()=>go('placement'));
+  next.forEach(l=>add('درس: '+l.ar,()=>go('lesson',l.id)));
+  if(rank.length&&rank.at(-1)[1]<70){const k=rank.at(-1)[0];add('قوِّ '+k,()=>go('section',{Reading:'reading',Listening:'listening',Vocabulary:'vocab'}[k]||'grammar'))}
+  const acts=p.querySelector('.acts');
+  if(errs.length){const b=el('<button class="gold">🩺 تدريب علاجي من أخطائي</button>');b.onclick=()=>{const box=panel('<h3>تدريب علاجي</h3><div></div>');box.scrollIntoView();run(box.lastElementChild,errs.slice(0,10).map(x=>x[1].q),(r,t)=>box.lastElementChild.innerHTML=`<p class="fb good">${r}/${t}. يُحذف الخطأ من السجل بعد إجابتين صحيحتين.</p>`)};acts.append(b)}
+  const rs=el('<button>♻️ مسح تقدمي</button>');rs.onclick=()=>{if(confirm('سيُحذف كل التقدم على هذا الجهاز. متأكد؟')){S=blank();save();hud();go('home')}};acts.append(rs);
+},
+cert(n){
+  back('dash');if(!stageDone(+n))return go('home');
+  const p=panel('<h2>📜 شهادة إتمام</h2><input maxlength="40" placeholder="اكتب اسمك"><canvas width="1000" height="700"></canvas><button class="gold">📥 حفظ الشهادة</button>'),inp=p.querySelector('input'),cv=p.querySelector('canvas'),c=cv.getContext('2d');inp.value=S.name;
+  const draw=()=>{c.fillStyle='#fbf8ef';c.fillRect(0,0,1000,700);c.strokeStyle='#0d1f45';c.lineWidth=24;c.strokeRect(25,25,950,650);c.strokeStyle='#e7c15a';c.lineWidth=5;c.strokeRect(58,58,884,584);c.textAlign='center';
+    const T=(t,y,s,col='#0d1f45',w=700)=>{c.fillStyle=col;c.font=`${w} ${s}px Tajawal, sans-serif`;c.fillText(t,500,y,840)};
+    T('ENGLISH JOURNEY',150,54,'#0d1f45',900);T('Certificate of Completion',220,34,'#a07c1f');T('This certifies that',300,24);T(inp.value||'—',375,48,'#1667b7',900);T('has completed the '+STAGES[n-1][2]+' stage',450,28);T('أتم بنجاح مرحلة: '+STAGES[n-1][3],500,26);T(new Date().toLocaleDateString('en-GB'),580,22)};
+  inp.oninput=()=>{S.name=inp.value.trim();save();draw()};draw();
+  p.querySelector('button').onclick=()=>{if(!inp.value.trim())return toast('اكتب اسمك أولًا');cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='english-journey-certificate.png';document.body.append(a);a.click();a.remove()})};
+}
+};
+function comprehension(i,k){
+  back('skills');const L_=k==='L',d=L_?LISTEN[i]:READ[i],id=k+i;S.last=(L_?'listening:':'reading:')+i;save();
+  const p=panel(`<h2 class="en">${d[0]}</h2>${L_?`<p>استمع (يمكنك إعادة التشغيل)، ثم أجب.</p><div class="row">${spk(d[1],'▶️ تشغيل')}<button class="spk" data-say="${esc(d[1])}" data-rate="0.65">🐢 ببطء</button></div>`:`<p class="muted">${d[1]}</p><div class="passage en" dir="ltr">${esc(d[2])}</div>${spk(d[2],'🔊 استمع للنص')}`}<div class="stage"></div>`),box=p.querySelector('.stage');
+  const start=()=>run(box,mcq(d[L_?2:3],L_?'Listening':'Reading'),(r,t)=>{const sc=Math.round(r/t*100);S.tests.push({kind:'skill',name:d[0],score:sc,skills:{[L_?'Listening':'Reading']:[r,t]},d:Date.now()});
+    if(sc>=70){if(!S.done[id]){S.done[id]=sc;addXP(30)}confetti()}save();
+    box.innerHTML=`<p class="fb ${sc>=70?'good':'bad'}">نتيجتك ${sc}%${sc<70?' — تحتاج 70%':''}</p>${L_?`<details><summary>نص المقطع</summary><div class="passage en" dir="ltr">${d[1].split('/').map(esc).join('<br>')}</div></details>`:''}`;
+    const b=el('<button>🔁 إعادة</button>');b.onclick=start;box.append(b)});
+  start();
+}
+
+/* ---------- الميكروفون ---------- */
+let rec,stream,sr;
+function stopRec(){try{rec&&rec.state==='recording'&&rec.stop();stream&&stream.getTracks().forEach(t=>t.stop());sr&&sr.abort()}catch(e){}}
+function micTools(box,target){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  box.innerHTML=`<div class="row"><button class="r">⏺️ سجّل صوتي</button>${SR?'<button class="c">🧪 قارن نطقي</button>':''}</div><div class="out"></div><small>التسجيل يبقى على جهازك. ${SR?'المقارنة تستخدم خدمة التعرف على الكلام في المتصفح، وتحتاج إنترنت وقد تُرسل الصوت لمزود المتصفح. وهي تقيس الكلمات المفهومة لا دقة المخارج.':'المقارنة الآلية غير متاحة في هذا المتصفح.'}</small>`;
+  const out=box.querySelector('.out'),r=box.querySelector('.r');
+  r.onclick=async()=>{
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());r.textContent='⏺️ سجّل صوتي';out.innerHTML='';const a=el('<audio controls></audio>');a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));out.append(a)};
+      rec.start();r.textContent='⏹️ أوقف التسجيل'}
+    catch(e){out.textContent='تعذر استخدام الميكروفون. اسمح بالإذن، وافتح المنصة عبر رابط https.'}
+  };
+  const c=box.querySelector('.c');
+  if(c)c.onclick=()=>{try{sr=new SR();sr.lang=S.accent;out.textContent='🎤 تحدث الآن…';
+    sr.onresult=e=>{const h=e.results[0][0].transcript,a=norm(target).split(' '),b=norm(h).split(' '),m=a.filter(w=>b.includes(w)).length,sc=Math.round(m/a.length*100);out.innerHTML=`سمعت: ${en(h)}<br><b>تطابق الكلمات ${sc}%</b>`;if(sc>=80){beep([660,880]);addXP(5)}};
+    sr.onerror=()=>out.textContent='تعذرت المقارنة. تأكد من الإنترنت وإذن الميكروفون.';sr.start()}catch(e){out.textContent='تعذرت المقارنة.'}};
+}
+
+/* ---------- الواجهة ---------- */
+const NAV=[['home','🏠','الرئيسية','Home'],['stage','📚','الدروس','Lessons'],['skills','🎧','المهارات','Skills'],['lab','🎙️','النطق','Lab'],['games','🎮','الألعاب','Games'],['step','🎓','STEP','STEP'],['dash','📊','تقدمي','Progress']];
+function hud(){$('#xp').textContent=S.xp;$('#lang').textContent=S.ui==='ar'?'EN':'ع';$('#mute').textContent=S.sound?'🔔':'🔕';
+  const nav=$('nav'),cur=nav.querySelector('.on')?.dataset.v;nav.innerHTML='';NAV.forEach(([v,i,a,e])=>{const b=el(`<button data-v="${v}" class="${v===cur?'on':''}"><span>${i}</span>${S.ui==='ar'?a:e}</button>`);b.onclick=()=>go(v,v==='stage'?(S.level===4||S.level===2?S.level:1):undefined);nav.append(b)})}
+$('#lang').onclick=()=>{S.ui=S.ui==='ar'?'en':'ar';save();hud()};
+$('#mute').onclick=()=>{S.sound=!S.sound;save();hud();toast(S.sound?'المؤثرات مفعّلة':'المؤثرات متوقفة')};
+hud();go('home');
+</script>
+</body>
+</html>
